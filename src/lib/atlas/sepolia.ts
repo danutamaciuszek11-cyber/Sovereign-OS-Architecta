@@ -4,7 +4,7 @@ export const SEPOLIA = {
   nazwa: "Ethereum Sepolia",
   chainId: 11155111,
   status: "PROPOZYCJA" as const,
-  zrodlo: "Decyzja 34 oraz docs/SEPOLIA_DEPLOYMENT_PLAN.md. Plan, nie wdrożenie.",
+  zrodlo: "Decyzja 34 oraz docs/SEPOLIA_DEPLOYMENT_PLAN.md. To jest plan. Test i produkcja nie zostały wykonane.",
   data: "12.11.2026",
 };
 

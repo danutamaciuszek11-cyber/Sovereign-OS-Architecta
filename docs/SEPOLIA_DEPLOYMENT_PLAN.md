@@ -3,7 +3,15 @@
 Status: `PROPOZYCJA`  
 Źródło: decyzja 34 oraz ta wizytówka.  
 Data planu: 12.11.2026 (sprawa Sepolia w kolejce).  
-Wykonanie: **nie rozpoczęte**. Atlas nie łączy się z siecią i nie podpisuje transakcji.
+Wykonanie: **nie rozpoczęte**. To jest plan. Test lokalny skrótu i wdrożenie produkcyjne to osobne, późniejsze kroki. Atlas nie łączy się z siecią i nie podpisuje transakcji.
+
+## Plan, test, produkcja
+
+| Etap | Stan |
+| --- | --- |
+| Plan | Ten dokument. Opis architektury i zasad. |
+| Test | Nie rozpoczęty. Wymaga osobnego „tak” i środowiska bez sekretów w repozytorium. |
+| Produkcja / mainnet | Poza zakresem. Ten ruch nie wdraża kontraktu. |
 
 ## Cel
 

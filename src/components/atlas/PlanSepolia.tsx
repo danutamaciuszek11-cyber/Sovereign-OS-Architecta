@@ -10,7 +10,8 @@ export function PlanSepolia() {
           <StatusKanonuBadge status={SEPOLIA.status} />
         </div>
         <p className="mt-1 text-sm text-muted">
-          To jest plan. Aplikacja nie łączy się z portfelem i nie wysyła transakcji.
+          To jest plan, nie test i nie wdrożenie produkcyjne. Aplikacja nie łączy się z
+          portfelem i nie wysyła transakcji. Kotwica nie została zapisana na Sepolia.
         </p>
       </header>
 

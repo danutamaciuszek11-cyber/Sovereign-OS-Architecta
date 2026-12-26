@@ -324,7 +324,7 @@ export function AtlasApp() {
               onClick={() => setGraf("host")}
               className={`h-11 rounded-full border px-4 text-sm ${graf === "host" ? "border-primary bg-primary text-primary-fg" : "border-border text-fg"}`}
             >
-              Host 24.11
+              Kierunek
             </button>
           </div>
           {graf === "wezly" ? <NodeMap /> : <DependencyEngine />}

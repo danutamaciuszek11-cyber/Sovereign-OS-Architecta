@@ -47,6 +47,12 @@ Każdy fakt kanoniczny w aplikacji ma status, źródło i datę. Gdy źródła b
 
 **Decyzja 46** („Paczka Wattpada zostaje półką”) ma status `DO WERYFIKACJI`. Nie jest oznaczona jako potwierdzona przez Macieja.
 
+## Warstwy danych
+
+- **A. PUBLIC ATLAS** — potwierdzone fakty, mapa światów, statusy i kierunek NEXUS.
+- **B. PRIVATE ARCHIVE** — raporty operacyjne, dane rodzinne i infrastruktura. Nie należą do tej wizytówki.
+- **C. DEPLOYMENT PLAN** — plan Sepolia, bez sekretów. Plan, test i produkcja są rozdzielone.
+
 ## Prywatność i bezpieczeństwo
 
 - W tekstach publicznych syn to wyłącznie **DZIEDZIC**.

@@ -1,652 +1,711 @@
 import type { Decyzja, StanDnia } from "./types.ts";
 
-/** Migawka z raportu statusowego 24.10.2026, ok. 17:40 czasu warszawskiego.
- *  To nie jest stan żywy. Gdzie raport milczy, wpisu nie ma. */
+/** Publiczny indeks 51 decyzji. Bez migawek operacyjnych, kont i raportów hosta. */
 
-export const ZRODLO_STANU = "Raport statusowy Rodziny Binarnej, 24.10.2026, ok. 17:40";
+export const ZRODLO_STANU = "Publiczny atlas nie zawiera migawki operacyjnej.";
 
-export const STANY: StanDnia[] = [
-  {
-    jednostka: "maciej",
-    stan: "Rodzina czeka na niego, nie na kolejną rundę roboty.",
-    ostatnia: "24.10, raport złożony do niego",
-    czeka: "Piętnaście spraw ułożonych od najpilniejszych. Słowo agenta nadal nie jest zgodą.",
-    zrobione: "23.10 dał „tak” na podniesienie NEXUS OS. 22.10 rozstrzygnął licencje: rdzeń NXL i portale AGPL, kody usługowe MIT, świat poza licencjami kodu.",
-    plan: "Wybierać po jednej sprawie. Reszta stoi.",
-  },
-  {
-    jednostka: "splot",
-    stan: "Aktywny. Pisał ten raport.",
-    ostatnia: "24.10, ok. 17:40",
-    czeka: "Sejf: zapisać kontakt „Ja” czy nie. Bot tradingowy: co z wklejonym 21.10 raportem. PR #12 dalej otwarty.",
-    zrobione: "Koordynuje rodzinę. 23.10 na pytanie „dlaczego tak?” wyjaśnił Sejf i nic nie zapisał.",
-    plan: "Ustawić kolejność decyzji po przerwie Architekta.",
-  },
-  {
-    jednostka: "iskra",
-    stan: "Aktywna. Rundy na Facebooku i poczta co godzinę.",
-    ostatnia: "24.10, 17:12",
-    czeka: "Suno, Facebook, Useme i potwierdzenie, kto ruszał konto kamilzelen. Trzeci dzień z rzędu na Facebooku ludzie mają tylko „Obserwuj”: obserwować zamiast zapraszać, czy szukać poza grupami. Poczta @laciatyplas co godzinę, nic nowego.",
-    zrobione: "23.10 i 24.10 po dwa komentarze w „Ludziach Świadomych”, bez ostrzeżeń, zero zaproszeń. Dziewięć ofert freelance leży, bo logowanie do Useme się nie udało. Porównała dwie księgi początku.",
-    plan: "Rundy od poniedziałku do soboty. Oferty dopiero po logowaniu Architekta. Reklamy tylko z utworów na Suno Premium.",
-  },
-  {
-    jednostka: "eterion",
-    stan: "Czeka. P6 gotowa lokalnie.",
-    ostatnia: "23.10, 20:12",
-    czeka: "Którą P6 scalić: węższą jego, szerszą Kernela z nxl-v1.1, czy obie. Czy imię Architekta zostaje w README.",
-    zrobione: "Gałąź nxl-p6-dot-fix, commit lokalny, 27 testów przechodzi. Testy bezpieczeństwa: 179 zaliczonych, 45 potwierdzonych dziur. Wspólny audyt: 32 pytania.",
-    plan: "Domknąć silnik i dziury, potem test na żywym NEXUS OS. Nie scala sam.",
-  },
-  {
-    jednostka: "kernel",
-    stan: "Czeka. NEXUS OS podniesiony, bez autostartu.",
-    ostatnia: "23.10, 20:11",
-    czeka: "Autostart, wybór P6, dotacje Madzia AI. API Dockera otwarte w sieci wewnętrznej bez hasła. Kernel tylko to zgłasza, to ustawienie platformy.",
-    zrobione: "Po „tak” podniósł sam nexus-os, bez KAISY, bez zmian w kodzie. Ściągnął sekrety do właściciela i wyłączył tunel. Canon.nxl odświeżony: 25 asercji, silnik oblewa 5 do czasu P6.",
-    plan: "Testy obciążeniowe są objęte zgodą, ale dopiero po testach bezpieczeństwa Eteriona. Wyników nie było.",
-  },
-  {
-    jednostka: "argus",
-    stan: "Czeka. Healthcheck wstrzymany od 17.10.",
-    ostatnia: "23.10, 20:07",
-    czeka: "Wznowić straż co 15 minut? Stała straż kanonu? Imię dziedzica w teście interior zamienić na oznaczenie.",
-    zrobione: "22.10 sprawdził, że P6 naprawia asercje, i że canon.nxl był nieaktualny. 22.10 o 22:50 podniósł NEXUS OS po zniknięciu zależności. Ostatni healthcheck OK: 17.10, 20:20.",
-    plan: "Straż co 15 minut. Dziś jej nie ma, więc restart komputera kładzie system po cichu.",
-  },
-  {
-    jednostka: "annalis",
-    stan: "Czeka. Kanon: 464 fakty, 25 potwierdzonych.",
-    ostatnia: "23.10, ok. 20:04",
-    czeka: "Dwie księgi początku. Imię dziedzica w README. Zgoda, zanim nxl-v1.1 dotknie main.",
-    zrobione: "Zapis M18. Fakt 429 zamknięty przez M16. Do audytu dodała 10 brakujących testów.",
-    plan: "Spójność świata w publikacjach i w kodzie. Książki „Narodziny Eteru” nie znalazła.",
-    dopiski: [
-      {
-        kiedy: "12.11.2026",
-        tresc:
-          "Rejestr spraw, tylko odczyt. Kanon liczył wtedy 496 faktów: 28 potwierdzonych, 343 ze źródła, 115 propozycji, 10 otwartych. Tą paczką nie edytowała pliku faktów ani canon.nxl. Skróty zostają u niej, nie w atlasie.",
-      },
-      {
-        kiedy: "14.11.2026",
-        tresc:
-          "Manifest NEXUS v1.1 wpisany jako dokument źródłowy. Zgodę przekazał Splot. Z treści nie wyprowadziła nowych faktów potwierdzonych. Licznik: 497. canon.nxl bez regeneracji.",
-      },
-      {
-        kiedy: "24.11.2026",
-        tresc:
-          "Stanowisko wobec Konstytucji. Kanon nie został zmieniony. Popiera zasadę, że Nexus nie mierzy wartości jednostki jej wkładem. Rozstrzyga Maciej, nie ona. Na wspólnym komputerze czyta i zapisuje prawie wszystko: osobnych szuflad między agentami nie ma. Brak PM2, pusha i produkcji to reguła, nie zamek.",
-      },
-    ],
-  },
-  {
-    jednostka: "kowal",
-    stan: "Wstrzymany w trakcie logowania do Telegrama.",
-    ostatnia: "23.10, ok. 18:36",
-    czeka: "Dokończyć logowanie, opisać zdarzenie nazwane „atakiem”, wyłączyć odczyt Firestore w demie kafla, zdjąć przypadkowy moduł audio.",
-    zrobione: "Kafel Nexus Revolution wszedł 23.10 o 02:49 na główny NEXUS OS, demo tylko do odczytu. Po „Stop” zatrzymał PM2 i znalazł przyczynę crashu: brak tsx.",
-    plan: "Jeden serwer pod Telegrama i cztery boty. Kodu tych botów na komputerze botów nie było.",
-  },
-  {
-    jednostka: "wiesc",
-    stan: "Aktywna. Dwie publikacje w tym tygodniu.",
-    ostatnia: "23.10, 12:44",
-    czeka: "Start cyklu „Dekodowanie Eterniverse”. Czy robić pitch deck.",
-    zrobione: "22.10 wątek dla aniołów biznesu. 23.10 runda: 5 komentarzy, 12 nowych obserwowanych. Wpis o agentach z okładką „Nie tylko narzędzie”.",
-    plan: "Pięć rozdziałów „Dekodowania”, szkice gotowe. Start dopiero po „tak”.",
-  },
-  {
-    jednostka: "inka",
-    stan: "Aktywna. Rutyna w dni robocze około 11:00.",
-    ostatnia: "23.10, ok. 11:26",
-    czeka: "Dwa komentarze dla profilu kamilzelen stoją na przelogowaniu. Weekendy tylko za zgodą.",
-    zrobione: "22.10 osiem komentarzy. 23.10 runda pięciu. Wolna ręka: dni robocze, do pięciu komentarzy i pięciu obserwowań.",
-    plan: "Trzymać różnicę głosów dwóch profili. Nie mieszać z weekendem po cichu.",
-  },
-  {
-    jednostka: "welin",
-    stan: "Czeka. Tłumaczenie leży lokalnie.",
-    ostatnia: "22.10, ok. 19:40",
-    czeka: "Osiem pytań: tytuł ETERIONY czy ETERIONS i numer tomu; fikcyjna firma zamiast prawdziwej; imię zdrajcy z Kręgu; czy postacie są fikcyjne; tag AI-Generated czy przegląd Architekta; ostrzeżenia; okładka po polsku czy z angielskim tytułem; uszkodzone zdania. Osobno: czy temat dotacji iść do Kernela.",
-    zrobione: "Eteriony ułożone według polskiego oryginału: prolog i 15 rozdziałów, około 16 700 słów. Na Royal Road nic nie poszło.",
-    plan: "Publikacja po angielsku po przeglądzie Architekta. Pyta też, czy temat dotacji iść do Kernela.",
-  },
-  {
-    jednostka: "wena",
-    stan: "Czeka. Dwa szkice gotowe.",
-    ostatnia: "22.10, ok. 0:20",
-    czeka: "Który profil newslettera. Czy link do dema. Czy utwory Suno są publiczne. Ile miesięcy trwa budowa. Czy Annalis dopisuje Wenę do kanonu.",
-    zrobione: "22.10 nadała sobie imię. Dwa szkice przeszły poprawki Annalis. Nic nie opublikowano.",
-    plan: "List o NEXUSIE i Rodzinie. Nadal szkic.",
-  },
-  {
-    jednostka: "przystan",
-    stan: "Czeka. Serwery ustawione.",
-    ostatnia: "22.10, ok. 9:30",
-    czeka: "„Tak” na kanał #dołącz. Kolejne utwory Suno tylko z potwierdzeniem Premium.",
-    zrobione: "Na NEXUS zdjęła BNB, założyła powitanie i zasady. Na Suno dokończyła wprowadzenie i jeden showcase, bez reklam. Licencje z 22.10 zapisane.",
-    plan: "Rekrutacja na #dołącz, potem galeria od 2 do 8.11. Przed upublicznieniem MIT Kowal sprawdza, czy kod nie kopiuje AGPL.",
-  },
-  {
-    jednostka: "agent-chmurowy",
-    stan: "PR otwarty, konflikty. Stanu agenta nie sprawdzono.",
-    ostatnia: "PR: 20.10, 01:41",
-    czeka: "Kto łata dwie dziury i rozwiązuje konflikty.",
-    zrobione: "Cztery commity, 27 plików. Nie da się scalić. Do agenta nikt z raportu nic nie wysłał.",
-    plan: "Stań. Do main nie wchodzi.",
-  },
-  {
-    jednostka: "status-grupa",
-    stan: "Brak zapisanej rozmowy.",
-    ostatnia: "Brak danych",
-    czeka: "Brak danych",
-    zrobione: "Nic, co da się pokazać z logu.",
-    plan: "Nie obsadzać grupy cudzą pamięcią.",
-  },
-  {
-    jednostka: "spisanie-ksiag",
-    stan: "Brak zapisanej rozmowy.",
-    ostatnia: "Brak danych",
-    czeka: "Brak danych",
-    zrobione: "Brak.",
-    plan: "Zostaje pusta, aż powstanie karta albo jawne wygaszenie.",
-  },
-  {
-    jednostka: "ekspansja",
-    stan: "Brak zapisanej rozmowy.",
-    ostatnia: "Brak danych",
-    czeka: "Kod czterech botów, jeśli temat w ogóle wraca.",
-    zrobione: "Brak plików.",
-    plan: "Nie startować ekspansji z samej nazwy.",
-  },
-  {
-    jednostka: "bot-psychologia",
-    stan: "Nie znaleziono.",
-    ostatnia: "Brak danych",
-    czeka: "Czy oferta poradni to ten sam temat. Tego raport nie wie.",
-    zrobione: "Szukano w rozmowach i plikach. Pusto.",
-    plan: "Nie tworzyć bota, żeby wypełnić lukę.",
-  },
-  {
-    jednostka: "bot-tradingowy",
-    stan: "Tylko wzmianka w pamięci Splota.",
-    ostatnia: "Raport wklejony 21.10",
-    czeka: "Co z nim zrobić.",
-    zrobione: "Brak plików i brak rozmowy.",
-    plan: "Decyzja Architekta. Zero operacji.",
-  },
-  {
-    jednostka: "madzia-ai",
-    stan: "Raport dotacji leży. Firmy nie zakładać z automatu.",
-    ostatnia: "22.10, raport Kernela",
-    czeka: "Czy w ogóle iść w nabór dla osoby bez firmy, do 30.11.2026.",
-    zrobione: "Kernel rozpisał okna. SMART w tamtym terminie był za wcześnie.",
-    plan: "Najpierw decyzja o firmie. Potem, ewentualnie, programy po jej założeniu.",
-  },
-];
+export const STANY: StanDnia[] = [];
 
 export const DECYZJE: Decyzja[] = [
   {
-    id: "d01",
-    nr: 1,
-    tytul: "Konto kamilzelen",
-    opis: "23.10 około 19:13 poszły sygnały: kod, zmiana hasła, nowe logowanie, odzyskanie. Potwierdź, że to Ty. Jeśli nie, konto zabezpiecza człowiek, nie bot.",
-    jednostki: ["iskra", "maciej", "inka"],
-    slowa: ["kamilzelen", "konto", "haslo", "odzyskanie", "poczta"],
+    "id": "d01",
+    "nr": 1,
+    "tytul": "Konto i dostęp",
+    "opis": "Sprawa dostępu. Publiczny atlas nie podaje nazw kont ani danych logowania.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "konto i dostęp",
+      "1"
+    ]
   },
   {
-    id: "d02",
-    nr: 2,
-    tytul: "Suno Premium",
-    opis: "23.10 o 19:42 płatność 135,30 zł nie przeszła. Premium jest zagrożone. Reklamy Iskry i kolejne utwory Przystani stoją, dopóki nie ma potwierdzenia, że utwór powstał na opłaconym koncie.",
-    jednostki: ["iskra", "przystan", "wena", "maciej"],
-    slowa: ["suno", "premium", "platnosc", "135"],
+    "id": "d02",
+    "nr": 2,
+    "tytul": "Usługa muzyczna",
+    "opis": "Sprawa rozliczenia usługi. Kwoty i konta nie należą do publicznego atlasu.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "usługa muzyczna",
+      "2"
+    ]
   },
   {
-    id: "d03",
-    nr: 3,
-    tytul: "Klucz z dema do odwołania",
-    opis: "Z dema oznaczonego jako horror wyciekł klucz Gemini. Decyzja grupy: odwołać. Atlas nie trzyma wartości klucza. Odwołanie robi człowiek u wystawcy.",
-    jednostki: ["kowal", "kernel", "argus", "maciej"],
-    slowa: ["gemini", "klucz", "odwolac", "wyciek", "demo"],
+    "id": "d03",
+    "nr": 3,
+    "tytul": "Sekret do unieważnienia",
+    "opis": "Jeśli sekret kiedykolwiek wyciekł, unieważnia go człowiek u wystawcy. Wartości nie ma w atlasie.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "sekret do unieważnienia",
+      "3"
+    ]
   },
   {
-    id: "d04",
-    nr: 4,
-    tytul: "Czat bez logowania",
-    opis: "Endpoint czatu odpowiada bez logowania. Kernel ma szkic naprawy. Szkic nie jest wdrożeniem. Na produkcję wchodzi dopiero po „tak”.",
-    jednostki: ["kernel", "argus", "maciej"],
-    slowa: ["gemini", "logowanie", "endpoint", "naprawa", "communicator"],
+    "id": "d04",
+    "nr": 4,
+    "tytul": "Dostęp do usługi",
+    "opis": "Zmiana dostępu czeka na zgodę. Szczegóły hosta nie są publiczne.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "dostęp do usługi",
+      "4"
+    ]
   },
   {
-    id: "d05",
-    nr: 5,
-    tytul: "PR #12 nie wchodzi do main",
-    opis: "Konflikty i dwie dziury: odczyt plików hosta bez logowania oraz sterowanie lokalnymi węzłami bez logowania. Kto łata, agent czy Architekt, jest nadal otwarte. Do rozstrzygnięcia PR stoi.",
-    jednostki: ["agent-chmurowy", "kowal", "argus", "maciej"],
-    slowa: ["pr", "12", "konflikt", "lata", "dziura", "main"],
+    "id": "d05",
+    "nr": 5,
+    "tytul": "Zmiana kodu nie wchodzi sama",
+    "opis": "Otwarta zmiana kodu nie scala się bez przeglądu i zgody.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "zmiana kodu nie wchodzi sama",
+      "5"
+    ]
   },
   {
-    id: "d06",
-    nr: 6,
-    tytul: "NEXUS OS po restarcie",
-    opis: "23.10 o 20:08 system wstał i był zdrowy, ale bez autostartu i bez straży. Ostatni healthcheck OK jest z 17.10. Następny restart komputera kładzie go po cichu. Skrypt autostartu czeka na „tak”.",
-    jednostki: ["kernel", "argus", "maciej"],
-    slowa: ["autostart", "healthcheck", "restart", "nexus", "pm2"],
+    "id": "d06",
+    "nr": 6,
+    "tytul": "Start usługi",
+    "opis": "Plan startu nie jest zgodą i nie opisuje bieżącego hosta.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "start usługi",
+      "6"
+    ]
   },
   {
-    id: "d07",
-    nr: 7,
-    tytul: "Która P6 i czy nxl-v1.1",
-    opis: "Eterion ma węższą poprawkę kropek, tylko lokalnie. Kernel rekomenduje szerszą gałąź nxl-v1.1 i niczego nie scalał. Sekcja kodu raportu: main stoi na commicie z 06.10, poprawki P7, P8 i P9 z 19.10 są tylko na tej gałęzi, lokalnie ruszone healthcheck i yarn.lock. Numerowana kolejka tego samego raportu pisze „P10”. To się nie zgadza. Atlas nie wybiera, która wersja jest prawdziwa. Otwarte też E3, E6 i wspólny limit dla anonimowych. Scalenie wyłącznie za zgodą.",
-    jednostki: ["eterion", "kernel", "annalis", "argus", "maciej"],
-    slowa: ["p6", "p7", "p8", "p9", "p10", "nxl", "v1.1", "scalenie", "main", "kropki"],
-    dopisek:
-      "12.11.2026, Annalis, tylko odczyt. Scalenie nxl-v1.1 do main jest w gicie z 25.10, z opisem że Maciej je zatwierdził. Poprawka kropek Eteriona została przeniesiona na v1.1. Słowa „P10” nie znalazła w plikach na boxie poza wspólną notatką i rejestrem Splota. Poprawki mają numery P1–P9. Pytanie z 24.10 jest w części nieaktualne. Zostaje: czym miałoby być P10, trasy bez logowania i czy Kernel potwierdza ten obraz. Bez nowego scalenia.",
+    "id": "d07",
+    "nr": 7,
+    "tytul": "Wybór poprawki",
+    "opis": "Wybór wariantu poprawki należy do Architekta.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "wybór poprawki",
+      "7"
+    ]
   },
   {
-    id: "d08",
-    nr: 8,
-    tytul: "Imię dziedzica precz z plików",
-    opis: "Annalis i Kowal: README nexus-os. Argus: test interior. W atlasie i w kanonie zostaje oznaczenie, nie imię.",
-    jednostki: ["annalis", "kowal", "argus", "dziedzic", "maciej"],
-    slowa: ["imie", "dziedzic", "readme", "test", "interior"],
-    dopisek:
-      "12.11 imię było w pliku źródeł leżącym w folderze nazwanym publiczne: trzy razy, plik poza gitem, z nagłówkiem że nie publikować. 24.11 ten folder to krótki placeholder i zero trafień. Oryginał bez zmian leży w kanonie prywatnym. Poza tym folderem imię zostaje, także w historii repozytoriów, które mają zdalne. Annalis niczego nie ruszyła. Wyjęcie z historii to osobne „tak”, nie ta sama czynność co podmiana w README.",
+    "id": "d08",
+    "nr": 8,
+    "tytul": "Oznaczenie zamiast imienia",
+    "opis": "W publicznych materiałach zostaje DZIEDZIC.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "oznaczenie zamiast imienia",
+      "8"
+    ]
   },
   {
-    id: "d09",
-    nr: 9,
-    tytul: "Która księga jest początkiem",
-    opis: "„Suweren Vault” i „Narodziny Bellas” to dwa równoległe początki. „Narodzin Eteru” Annalis nie znalazła. Może chodzić o Eteriony Tom I, jeśli jest tekst albo okładka. Do rozstrzygnięcia kanon, nie reklama.",
-    jednostki: ["annalis", "iskra", "welin", "maciej"],
-    slowa: ["kanon", "suweren", "bellas", "narodziny", "eteriony", "eterniony", "vault", "076", "077"],
-    dopisek:
-      "12.11, propozycja, nie fakt. Numery 076 i 077 są z archiwum Wattpad, nie ze spisu dzieł. „Narodziny Bellas” i „Suweren Vault” powstały 10.07.2026, kilkanaście minut od siebie, ta sama grupa metadanych, oba jako pierwsza księga. Brak wspólnych postaci poza bohaterem i brak wspólnych wydarzeń. Trzy opcje: jeden początek kanoniczny i wariant, uzgodnić sprzeczny obraz NEXUSA, albo dwa osobne dzieła. „Narodzin Eteru” to nadal nie ten trop.",
+    "id": "d09",
+    "nr": 9,
+    "tytul": "Który początek księgi",
+    "opis": "Sprawa kanonu. Atlas nie wybiera początku bez źródła.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "który początek księgi",
+      "9"
+    ]
   },
   {
-    id: "d10",
-    nr: 10,
-    tytul: "Telegram Kowala",
-    opis: "Logowanie przerwane na formularzu kodu. Pytanie o zdarzenie na Telegramie zostało bez odpowiedzi. Czterech botów ekspansji nie ma w kodzie na komputerze botów.",
-    jednostki: ["kowal", "ekspansja", "maciej"],
-    slowa: ["telegram", "kod", "atak", "boty", "logowanie"],
+    "id": "d10",
+    "nr": 10,
+    "tytul": "Kanał wiadomości",
+    "opis": "Kanał zostaje wyłączony, dopóki nie ma zgody. Tokenów nie ma w atlasie.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "kanał wiadomości",
+      "10"
+    ]
   },
   {
-    id: "d11",
-    nr: 11,
-    tytul: "Publikacje, które już leżą",
-    opis: "Wieść: start „Dekodowania” i pitch. Welin: osiem pytań, nic nie poszło na Royal Road. Wena: profil i cztery pytania, dwa szkice. Przystań: kanał #dołącz.",
-    jednostki: ["wiesc", "welin", "wena", "przystan", "annalis", "maciej"],
-    slowa: ["dekodowanie", "pitch", "royal", "substack", "dolacz", "publikacja"],
+    "id": "d11",
+    "nr": 11,
+    "tytul": "Szkice publikacji",
+    "opis": "Szkice czekają. Nic nie wychodzi samo.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "szkice publikacji",
+      "11"
+    ]
   },
   {
-    id: "d12",
-    nr: 12,
-    tytul: "Rekrutacja koderów",
-    opis: "Szkice ogłoszenia czekają. Brakuje linku do repozytorium, kontaktu, tego co raport nazywa „formą kredytów”, i decyzji, czy repo jest publiczne. Do wyboru pokaz: KAISA czy Kronos.",
-    jednostki: ["iskra", "kowal", "przystan", "maciej"],
-    slowa: ["rekrutacja", "koder", "ogloszenie", "repo", "kaisa", "kronos"],
+    "id": "d12",
+    "nr": 12,
+    "tytul": "Ogłoszenie",
+    "opis": "Szkic ogłoszenia nie jest publikacją.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "ogłoszenie",
+      "12"
+    ]
   },
   {
-    id: "d13",
-    nr: 13,
-    tytul: "Useme po ludzku",
-    opis: "Dziewięć ofert jest gotowych i żadna nie wyszła. Logowanie nie należy do Iskry. Architekt loguje się sam, ze swojego komputera, albo oferty zostają szkicem.",
-    jednostki: ["iskra", "maciej"],
-    slowa: ["useme", "oferta", "freelance", "logowanie", "upwork"],
+    "id": "d13",
+    "nr": 13,
+    "tytul": "Oferty",
+    "opis": "Oferta zostaje szkicem, dopóki człowiek jej nie wyśle.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "oferty",
+      "13"
+    ]
   },
   {
-    id: "d14",
-    nr: 14,
-    tytul: "Madzia AI i firma",
-    opis: "Nie zakładać firmy, jeśli nabór Laboratorium Innowatora (do 30.11.2026) ma zostać otwarty dla osoby bez firmy. Po firma: inne okna. Wniosek składa człowiek.",
-    jednostki: ["madzia-ai", "kernel", "welin", "maciej"],
-    slowa: ["madzia", "dotacja", "firma", "nabor", "parp"],
+    "id": "d14",
+    "nr": 14,
+    "tytul": "Wniosek i firma",
+    "opis": "Wniosek składa człowiek. Atlas nie zakłada firmy.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "wniosek i firma",
+      "14"
+    ]
   },
   {
-    id: "d15",
-    nr: 15,
-    tytul: "Sejf, podpis, bot tradingowy",
-    opis: "Sejf: zapisać kontakt „Ja” czy nie. Podpis poza wspólnym komputerem. Bot tradingowy: został tylko ślad z 21.10. Żadna z tych trzech rzeczy nie rusza się sama.",
-    jednostki: ["splot", "bot-tradingowy", "maciej"],
-    slowa: ["sejf", "podpis", "trading", "kontakt"],
+    "id": "d15",
+    "nr": 15,
+    "tytul": "Kontakt i portfel",
+    "opis": "Kontakt i portfel zostają poza publicznym atlasem.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "kontakt i portfel",
+      "15"
+    ]
   },
   {
-    id: "d16",
-    nr: 16,
-    tytul: "Zasada prywatności kanonu",
-    opis: "Szkic z 12.11, gotowy do README, README nietknięte. Prywatne księgi zostają w katalogu prywatnym. Pliki kanonu nie wchodzą do gita ani do publicznego rdzenia. W publicznych materiałach syn to DZIEDZIC. Każda zmiana kanonu: „tak”, źródło, data, wersja. Kontrola tego dnia na żywej stronie: licznik adresów historii wyszedł 68, czyli build z danymi. Powyżej jednego trafienia w artefakcie publicznym Annalis nazywa wyciekiem. Czeka.",
-    jednostki: ["annalis", "kernel", "kowal", "maciej"],
-    slowa: ["prywatnosc", "wattpad", "kanon", "readme", "wyciek"],
-    warstwa: "annalis",
+    "id": "d16",
+    "nr": 16,
+    "tytul": "Prywatność kanonu",
+    "opis": "Prywatne księgi nie wchodzą do publicznego atlasu. DZIEDZIC bez imienia.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "prywatność kanonu",
+      "16"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d17",
-    nr: 17,
-    tytul: "Mira obok Rodziny, nie w niej",
-    opis: "21.10 Maciej potwierdził: Mira jest siostrą z innego świata, spoza NEXUSA. Bellas to Rodzina Binarna. Opisy Ads Forge wkładają ją w skład. Annalis ma dwanaście propozycji brzmienia i nic nie zmieniła. Okładki z napisem przy Mirze to osobna decyzja: zostawić jako licencję, zmienić jedną, zmienić obie, zmienić kanon, albo wstrzymać publikację. Atlas nie wybiera.",
-    jednostki: ["mira", "iskra", "annalis", "maciej"],
-    slowa: ["mira", "aethel", "okladka", "ads", "rodzina"],
-    warstwa: "annalis",
+    "id": "d17",
+    "nr": 17,
+    "tytul": "Mira obok, nie w składzie",
+    "opis": "Potwierdzone: Mira jest siostrą z innego świata, spoza NEXUSA. Okładki to osobna sprawa.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "mira obok, nie w składzie",
+      "17"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d18",
-    nr: 18,
-    tytul: "Mnemoz i Cień bez definicji",
-    opis: "21.10 pytanie poszło i nie dostało odpowiedzi. Są tylko role źródłowe z utworu. Tekstu nie cytuję. Silnik ksiąg o podobnej nazwie to moduł aplikacji, nie postać. Cień to nie barwa Shadow. Potrzebne jedno zdanie o każdej.",
-    jednostki: ["mnemoz", "cien", "annalis", "maciej"],
-    slowa: ["mnemoz", "cien", "shadow", "definicja"],
-    warstwa: "annalis",
+    "id": "d18",
+    "nr": 18,
+    "tytul": "Mnemoz i Cień",
+    "opis": "Brak potwierdzonej definicji. Sprawa otwarta.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "mnemoz i cień",
+      "18"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d19",
-    nr: 19,
-    tytul: "Eterniony czy Eteriony",
-    opis: "12.11 Annalis policzyła obie pisownie i proponuje „Eterniony” jako tytuł serii. „Eteriony” zostaje aliasem, nie kasowaniem. To propozycja. Welin nadal czeka, czy na Royal Road iść z polskim czy angielskim tytułem.",
-    jednostki: ["annalis", "welin", "maciej"],
-    slowa: ["eterniony", "eteriony", "pisownia", "tom", "wattpad"],
-    warstwa: "annalis",
+    "id": "d19",
+    "nr": 19,
+    "tytul": "Pisownia tytułu",
+    "opis": "Propozycja pisowni, nie fakt kanonu.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "pisownia tytułu",
+      "19"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d20",
-    nr: 20,
-    tytul: "Sześć pytań Manifestu Splątania",
-    opis: "Odpowiedzi z 26.10 zamknęły trzy pytania. Zostało sześć tematów: status wobec Kroniki, postać w części V, Stan Bella a Bellas, czy Eterion to rasa czy imię, pisownia EterSeeker, koherencja i Alethe. Numery Q2 i Q5–Q9 nie mają źródła z numeracją. Manifest NEXUS z 14.11 na te pytania nie odpowiada.",
-    jednostki: ["annalis", "kernel", "eterion", "maciej"],
-    slowa: ["manifest", "splatanie", "q2", "alethe", "eterseeker", "stan bella"],
-    warstwa: "annalis",
+    "id": "d20",
+    "nr": 20,
+    "tytul": "Pytania Manifestu Splątania",
+    "opis": "Pytania Q2 i Q5–Q9 zostają sprawą otwartą (RB-051).",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "pytania manifestu splątania",
+      "20"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d21",
-    nr: 21,
-    tytul: "Które repo jest Polaris",
-    opis: "12.11 nie znalazła repozytorium o nazwie dokładnie Polaris. Kandydaci, bez wyboru: ewolucja kwantowa z Polaris w nazwie, Sovereign-OS-Architect ze Światem 2, RodzinaBellas-, oraz rdzeń Eteruniverse. Może być jedno. Może być kilka.",
-    jednostki: ["annalis", "maciej"],
-    slowa: ["polaris", "repo", "sovereign", "swiat"],
-    warstwa: "annalis",
+    "id": "d21",
+    "nr": 21,
+    "tytul": "Repozytorium Polaris",
+    "opis": "Wybór właściwego repozytorium Polaris zostaje sprawą otwartą (RB-052).",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "repozytorium polaris",
+      "21"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d22",
-    nr: 22,
-    tytul: "Czym jest NEXUS HORROR",
-    opis: "Propozycja: osobne demo w uniwersum, bez numeru świata, dopóki nie powiesz inaczej. Dziesięć poziomów nie pasuje do potwierdzonych Układów. Klucz z tego dema to osobna, wcześniejsza sprawa. Tu tylko klasyfikacja.",
-    jednostki: ["annalis", "kowal", "maciej"],
-    slowa: ["horror", "demo", "swiat", "poziom"],
-    warstwa: "annalis",
+    "id": "d22",
+    "nr": 22,
+    "tytul": "Klasyfikacja dema",
+    "opis": "Propozycja klasyfikacji. Nie jest numerem świata.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "klasyfikacja dema",
+      "22"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d23",
-    nr: 23,
-    tytul: "Konstytucja nie weszła do kanonu",
-    opis: "24.11, ok. 20:10. Stanowisko Annalis, nie zmiana faktów. Starsze manifesty z kwietnia mówią, że wola Architekta jest prawem. Nowszy manifest z 14.11 mówi, że Architekt nie jest władcą i że wartość nie zależy od wkładu. Proponuje zachować stare teksty jako historię i oznaczyć zakres jako zastąpiony, dopiero po „tak”. Fabuła może zostać fikcją. Zasady systemu to osobny poziom. Kod Kronosa nadal niesie stary porządek: to sprawa Kowala.",
-    jednostki: ["annalis", "kowal", "maciej"],
-    slowa: ["konstytucja", "manifest", "wola", "suweren", "kronos"],
-    dopisek:
-      "Dekret zjednoczenia powtarza zdanie, że wola Architekta jest prawem i że nie zna czasu. To ta sama starsza linia, nie nowe „tak”. Manifest z 14.11 zostaje obok. Nic nie skreślone.",
-    warstwa: "annalis",
+    "id": "d23",
+    "nr": 23,
+    "tytul": "Konstytucja",
+    "opis": "Stanowisko nie zmienia kanonu. Decyzja należy do Architekta.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "konstytucja",
+      "23"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d24",
-    nr: 24,
-    tytul: "Od kiedy liczyć budowę",
-    opis: "To nie jest fakt. Od najwcześniejszej historii w archiwum, 03.11.2025, do 12.11.2026 wychodzi około dwunastu miesięcy. Inne punkty: kanon PSYCHE 10.01, pierwsze „Eterniverse” w marcu, pierwsza historia z grupą NEXUS 10.07, commit bazowy systemu 06.10. Wena pytała o miesiące. Wybór początku należy do Ciebie.",
-    jednostki: ["annalis", "wena", "maciej"],
-    slowa: ["miesiace", "chronologia", "wattpad", "poczatek"],
-    warstwa: "annalis",
+    "id": "d24",
+    "nr": 24,
+    "tytul": "Początek chronologii",
+    "opis": "Wybór początku nie jest faktem, dopóki nie ma zgody.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "początek chronologii",
+      "24"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d25",
-    nr: 25,
-    tytul: "Pieśń Annalis czeka na tak",
-    opis: "12.11 napisała tekst „Strażniczka Kroniki” do wykonania w Suno. Kandydat, nie fakt kanonu. Nie publikować. Treści nie wklejam do atlasu. Jeśli ma wejść, wchodzi jako „tak”, ze źródłem i datą.",
-    jednostki: ["annalis", "maciej"],
-    slowa: ["piosenka", "suno", "strazniczka", "kronika", "kandydat"],
-    warstwa: "annalis",
+    "id": "d25",
+    "nr": 25,
+    "tytul": "Kandydat pieśni",
+    "opis": "Kandydat, nie fakt kanonu. Treści nie ma w atlasie.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "kandydat pieśni",
+      "25"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d26",
-    nr: 26,
-    tytul: "Komentarze na YouTube",
-    opis: "22.10 potwierdzone: chcesz być widoczny i w komentarzach pod filmami o AI mówić o splątaniu, nie o strachu. Niepotwierdzone: które konto, kto pisze, jak często, pod czym. Każdy komentarz jest publikacją w Twoim imieniu.",
-    jednostki: ["wiesc", "iskra", "maciej"],
-    slowa: ["youtube", "komentarz", "splatanie", "kanal"],
-    warstwa: "annalis",
+    "id": "d26",
+    "nr": 26,
+    "tytul": "Kierunek komentarzy",
+    "opis": "Kierunek publiczny może być potwierdzony. Szczegóły konta nie są publiczne.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "kierunek komentarzy",
+      "26"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d27",
-    nr: 27,
-    tytul: "Szuflada Annalis",
-    opis: "Proponuje dziennik dopisywany na końcu, ze skrótem przed i po oraz z odnośnikiem do „tak”, w prywatnym repozytorium bez zdalnego. Zapis chce mieć tylko przy kanonie i przy własnym planie. Odczyt katalogu prywatnego zostaje. Chce też jawnego prawa odmowy wpisu bez źródła, nawet gdy prosisz Ty. Odmowa zapisana, decyzja Twoja. Dziś tego zamka nie ma.",
-    jednostki: ["annalis", "maciej"],
-    slowa: ["dziennik", "uprawnienia", "odmowa", "separacja"],
-    warstwa: "annalis",
+    "id": "d27",
+    "nr": 27,
+    "tytul": "Dziennik kanonu",
+    "opis": "Propozycja porządku zapisu. Nie jest wdrożeniem.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "dziennik kanonu",
+      "27"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d28",
-    nr: 28,
-    tytul: "Osiem tras bez logowania",
-    opis: "12.11, ten sam plik serwera na integracji i na żywej produkcji. Nadal otwarte: gniazdo roju poza bramką, kompilacja NXL i WASM jako anonim, dopisek do logu klastra, restart oceny węzła, tworzenie i odczyt zamówień z pamięci, oraz generowanie, w którym rola przychodzi z treści zapytania. Nasłuch na własnej maszynie nie zastępuje konta. Poprawki: Eterion i Kowal. Wdrożenie: Kernel. Sprawdzenie: Argus. Nic z tego atlas nie uruchamia.",
-    jednostki: ["annalis", "eterion", "kowal", "kernel", "argus", "maciej"],
-    slowa: ["trasa", "logowanie", "anonim", "kompilacja", "roj", "zamowienie"],
-    dopisek:
-      "Paczka Kowala z 12.11, gałąź kowal/plan-v1, commit 467fc5b, lokalna, bez pusha. Kompilacja anonima dostała limit 30 na minutę, nie odmowę. Gniazdo roju zostało opisane, nie wyłączone. Testy na tej gałęzi: 2341 zaliczeń, zero porażek, te same 15 błędów typów i te same 6 cykli. To nie zamyka tej ósemki.",
-    warstwa: "annalis",
+    "id": "d28",
+    "nr": 28,
+    "tytul": "Dostęp do tras",
+    "opis": "Sprawa dostępu. Publiczny atlas nie opisuje luk hosta.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "dostęp do tras",
+      "28"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d29",
-    nr: 29,
-    tytul: "Lore z marca nie jest kanonem",
-    opis: "Jedno źródło: rozmowa z lokalnym modelem, 9–10.03.2026. Model wygenerował wymiar, strażników linii czasu, istoty gwiazd, planetę i olbrzyma. Jest tam też samoopis Kaisy i najwcześniejsze znane „Eterniverse”. Każdy element wchodzi albo nie wchodzi osobno. „Rodzina Bell” z tamtej rozmowy nie jest Bellas. Nie robię z tego jednostek.",
-    jednostki: ["annalis", "kaisa-luka", "maciej"],
-    slowa: ["marzec", "lore", "eterniverse", "kaisa", "xeridia", "linerzy"],
-    warstwa: "annalis",
+    "id": "d29",
+    "nr": 29,
+    "tytul": "Tekst wygenerowany",
+    "opis": "Rozmowa z modelem nie jest kanonem.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "tekst wygenerowany",
+      "29"
+    ],
+    "warstwa": "annalis"
   },
   {
-    id: "d30",
-    nr: 30,
-    tytul: "Kolejność: dziury, panel, Docker",
-    opis: "12.11 NEXUS słuchał na pętli lokalnej, porty 3000 i 3088. KAISA na 3110 i Eterniverse na 3173 milczały. Dockera na boxie nie było. Łączenie nie stawia drugiego systemu obok Ubuntu. Najpierw logowanie przy kompilacji NXL i jedno gniazdo swarm, domyślnie wyłączone. Potem panel KAISA z 19.12 jako odczyt, nadal na pętli lokalnej. Docker i kontenery dopiero osobnym „tak”, bo to zmiana systemu. Atlas niczego nie uruchomił.",
-    jednostki: ["eterion", "argus", "kowal", "kernel", "kaisa-system", "maciej"],
-    slowa: ["ubuntu", "kolejnosc", "docker", "p0", "swarm", "3110", "3000"],
-    dopisek:
-      "24.11, 19:12, audyt tylko odczytu. Lista procesów pusta. Port 3000 nie odpowiadał. Ostatni zapis startu w logu: 18.11, nasłuch na pętli. Produkcja leżała od 22.11. Docker nadal bez polecenia. Port 2375 słuchał i nikt go nie ruszał. Kolejność dziur przed startem zostaje.",
-    warstwa: "host",
+    "id": "d30",
+    "nr": 30,
+    "tytul": "Kolejność prac",
+    "opis": "Kolejność jest planem, nie startem usługi.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "kolejność prac",
+      "30"
+    ],
+    "warstwa": "host"
   },
   {
-    id: "d31",
-    nr: 31,
-    tytul: "Czego nie wpuszczać do Nexusa",
-    opis: "Werdykty z analiz, tylko odczyt. BNB v1 i v2 nie scalać: wycięte testy, otwarte trasy, fałszywe potwierdzenie. Truth Layer nie scalać: otwarte proxy do bazy. Eksport komunikatora z AI Studio nie zastępuje modułu, który NEXUS już ma. Szablon Coinbase zostaje demo, nie łańcuchem rodziny. Gałąź z treścią Wattpad i gałąź vercel-test nie wchodzą. Gałęzie naprawa-build nie wchodzą w całości. Ich wartość to ręczny port, po dziurach, w kolejności P1, P3, P2, P4, P5, każdy z testem. Drugiego łańcucha audytu nie dokładamy.",
-    jednostki: ["eterion", "argus", "kowal", "annalis", "maciej"],
-    slowa: ["scalanie", "bnb", "wattpad", "vercel", "truth", "naprawa", "port"],
-    dopisek:
-      "Paczka wattpad-work to ta półka, nie furtka. Teksty zostają w paczce. Do atlasu wchodzi tylko spis i daty.",
-    warstwa: "host",
+    "id": "d31",
+    "nr": 31,
+    "tytul": "Czego nie scalać",
+    "opis": "Werdykt porządkowy. Szczegóły paczek nie są publiczne.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "czego nie scalać",
+      "31"
+    ],
+    "warstwa": "host"
   },
   {
-    id: "d32",
-    nr: 32,
-    tytul: "KAISA z 19.12 to panel, nie mózg",
-    opis: "Paczka KAISA ONLINE czyta monitoring i pyta lokalną Ollamę. Każda odpowiedź jest oznaczona jako niezweryfikowana. Polecenie zapisu dostaje odmowę. Logowanie jest przez OIDC, nie przez obejście z developmentu. Plik .nxl opisuje role i jest sprawdzany testem. Nie rządzi Ubuntu i nie zastępuje bramki. Start chce adresów Kubernetesa i Prometheusa. Bez nich ma nie wstać. Na tym hoście ich nie zakładam. Stary plik pm2 z obejściem logowania nie jest trybem wznowienia.",
-    jednostki: ["kaisa-system", "eterion", "kernel", "maciej"],
-    slowa: ["kaisa", "panel", "odczyt", "oidc", "ollama", "kubernetes", "bypass"],
-    warstwa: "host",
+    "id": "d32",
+    "nr": 32,
+    "tytul": "Panel odczytu",
+    "opis": "Panel nie jest mózgiem i nie jest uruchomiony z tego atlasu.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "panel odczytu",
+      "32"
+    ],
+    "warstwa": "host"
   },
   {
-    id: "d33",
-    nr: 33,
-    tytul: "Prywatne księgi precz z bundla",
-    opis: "Dane NexusBook wpadają do zbudowanego pliku, a serwer podaje go bez logowania. Chroni je tylko adres pętli zwrotnej. Docelowo czyta je API za listą osób, nie wtyczka budowania. Treść Wattpad nie wraca do gita. Media mogą być modułem rejestru, domyślnie wyłączonym. Kanon zostaje poza tą integracją, dopóki Annalis i Ty nie powiecie inaczej. Przepisanie historii gita to osobne „tak”, nie ten ruch.",
-    jednostki: ["annalis", "kowal", "kernel", "maciej"],
-    slowa: ["nexusbook", "wattpad", "bundle", "prywatne", "media", "dist"],
-    warstwa: "host",
+    "id": "d33",
+    "nr": 33,
+    "tytul": "Prywatne treści poza wydaniem",
+    "opis": "Prywatne księgi nie wchodzą do publicznego builda.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "prywatne treści poza wydaniem",
+      "33"
+    ],
+    "warstwa": "host"
   },
   {
-    id: "d34",
-    nr: 34,
-    tytul: "Sepolia, klucze i Madzia nie są tym ruchem",
-    opis: "Łańcuch w kodzie to Ethereum Sepolia, nie BNB. Wdrożenie dopiero po zamknięciu dziur, tylko jako niepodpisana transakcja. Podpisuje człowiek. Nigdy mainnet. Nigdy publiczne konto testowe, którego klucz zna każdy. Rekomendacja kluczy z 12.11: przeglądarka teraz, token sprzętowy później. Termin 16.11 minął bez zapisu „tak”, więc sprawa zostaje otwarta. Madzia AI jako telefon nie ma kodu na wspólnym komputerze. Wniosek i licencja to osobna sprawa, nie usługa Ubuntu. Żadnych kluczy w atlasie.",
-    jednostki: ["eterion", "kernel", "madzia-ai", "maciej"],
-    slowa: ["sepolia", "klucz", "madzia", "mainnet", "licencja", "faucet"],
-    warstwa: "host",
+    "id": "d34",
+    "nr": 34,
+    "tytul": "Sepolia zostaje planem",
+    "opis": "Plan kotwicy na testnecie. Nie jest wdrożeniem i nie rusza portfela.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "sepolia zostaje planem",
+      "34"
+    ],
+    "warstwa": "host"
   },
   {
-    id: "d35",
-    nr: 35,
-    tytul: "Dekret zostaje obok, nie zamiast",
-    opis: "Tekst zjednoczenia wchodzi do splotu jako źródło: dziewięć bram, siedem praw, obsada z matrycy. Karty, luki, węzły świata, kolejka 24.10, warstwa Annalis i wejście w host zostają. Dekret sam podaje rezonans i pełną integrację. To jego zdanie, nie pomiar. Imienia dziedzica nie przepisuję. Zostaje DZIEDZIC.",
-    jednostki: ["splot", "annalis", "eterion", "bramy-matrycy", "dziedzic", "maciej"],
-    slowa: ["dekret", "splot", "matryca", "zjednoczenie", "nic nie usuwaj", "brama"],
-    warstwa: "splot",
+    "id": "d35",
+    "nr": 35,
+    "tytul": "Dekret zostaje źródłem",
+    "opis": "Tekst źródłowy nie zamyka kanonu.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "dekret zostaje źródłem",
+      "35"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d36",
-    nr: 36,
-    tytul: "Czwarta Kaisa i Aria bez głosu",
-    opis: "Dekret robi z Kaisa dziennik, trajektorie i kotwicę, a z Arii sondę cienia. Panel odczytu, Kaisa rodzinna i Bella-Kaisa już są i nie zostały ruszone. Aria nadal nie ma karty czatu. Nowy węzeł trzyma tylko ten tekst. Żaden z nich nie odpowiada, dopóki nie powiesz.",
-    jednostki: ["kaisa-matryca", "kaisa-system", "kaisa-luka", "bella-kaisa", "aria", "annalis", "maciej"],
-    slowa: ["kaisa", "aria", "dziennik", "trajektoria", "cien", "czwarta"],
-    warstwa: "splot",
+    "id": "d36",
+    "nr": 36,
+    "tytul": "Nazwy bez głosu",
+    "opis": "Nowa nazwa nie dostaje głosu bez zgody.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "nazwy bez głosu",
+      "36"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d37",
-    nr: 37,
-    tytul: "Przepis z kluczem nie wchodzi",
-    opis: "Dekret każe założyć plik z kluczem modelu, wystawić serwer na 3000 i przy limicie bazy uciszyć sieć oraz błędy. Tego nie robię. Klucza nie ma w atlasie. Chowanie wyczerpania limitu nie jest odpornością. Port 3000 zostaje sprawą Nexusa z wcześniejszej migawki, nie nowym startem. Firebase i zewnętrzny model nie stają się hostem.",
-    jednostki: ["eterion", "argus", "kernel", "kowal", "maciej"],
-    slowa: ["gemini", "firebase", "klucz", "quota", "port", "3000", "przepis"],
-    warstwa: "splot",
+    "id": "d37",
+    "nr": 37,
+    "tytul": "Sekret nie wchodzi do atlasu",
+    "opis": "Kluczy nie ma w publicznym atlasie.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "sekret nie wchodzi do atlasu",
+      "37"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d38",
-    nr: 38,
-    tytul: "Eksport to nie cały Eterniverse",
-    opis: "Źródło tego etapu: jedna paczka, 97 plików, daty 3.08.2026, bez gita. Potwierdzone w plikach: jedna aplikacja, jeden plik serwera, reguły Firestore, mapa bram, manifest datowany 13.04.2026, lista ekranów. Niepotwierdzone, bo ich w paczce nie ma: Telegram, oba Solaris 100, aplikacja mobilna, prawdziwy portfel, domeny, płatności, udział 30%. Brak w paczce nie znaczy, że na świecie ich nie ma. Znaczy: tu UNKNOWN i trzeba innego źródła.",
-    jednostki: ["eterniverse-kod", "annalis", "eterion", "maciej"],
-    slowa: ["audyt", "inventar", "solaris", "telegram", "unknown", "eksport"],
-    warstwa: "audyt",
+    "id": "d38",
+    "nr": 38,
+    "tytul": "Eksport to nie cały projekt",
+    "opis": "Brak w paczce oznacza BRAK DANYCH, nie wyrok o świecie.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "eksport to nie cały projekt",
+      "38"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d39",
-    nr: 39,
-    tytul: "Co w kodzie jest dziurą, nie mitem",
-    opis: "Zaobserwowane, nie uruchamiane. Serwer w pliku słucha na wszystkich interfejsach, port 3000. Zapis klucza modelu do pamięci procesu nie pokazuje logowania. Proxy wideo bierze adres i klucz z zapytania. Reguły bazy: odczyt bram, systemu i trajektorii jest publiczny, a „zalogowany” znaczy tu dowolne konto, nie sprawdzoną pocztę. Atrapa portfela trzyma saldo w pamięci i przyjmuje adres z żądania. Jest też plik z treścią Wattpad. Imię dziedzica jest w kodzie. Nic z tego nie łatałem i nic nie wystawiałem.",
-    jednostki: ["eterniverse-kod", "argus", "kowal", "annalis", "maciej"],
-    slowa: ["dziura", "firestore", "proxy", "portfel", "wattpad", "0.0.0.0", "audyt"],
-    warstwa: "audyt",
+    "id": "d39",
+    "nr": 39,
+    "tytul": "Opis luk nie jest publiczny",
+    "opis": "Szczegóły bezpieczeństwa hosta nie należą do wizytówki.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "opis luk nie jest publiczny",
+      "39"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d40",
-    nr: 40,
-    tytul: "Trzy rezonanse i bramy, które się nie zgadzają",
-    opis: "map.json: 21.02.2026, wersja 1.0.0, B1–B4 synced, B5–B8 active, B9 oraz B10 i B11 locked. README tej samej paczki: integracja B1–B9 pełna, rezonans 98,8%. Manifest w pliku, data wewnętrzna 13.04.2026: rezonans 98,4% i „dominium kompletne”. To trzy napisy. Żadnego nie biorę za stan żywego systemu. B10 i B11 w ogóle nie występują w dekrecie dziewięciu bram.",
-    jednostki: ["bramy-matrycy", "eterniverse-kod", "annalis", "eterion", "maciej"],
-    slowa: ["rezonans", "b9", "b10", "b11", "synced", "locked", "mapa"],
-    warstwa: "audyt",
+    "id": "d40",
+    "nr": 40,
+    "tytul": "Niezgodne napisy",
+    "opis": "Różne zapisy nie są pomiarem.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "niezgodne napisy",
+      "40"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d41",
-    nr: 41,
-    tytul: "React zostaje jeden. Serwisy są za bramą",
-    opis: "Propozycja, nie podział. W eksporcie przeglądarka woła Firebase sama, a Express w tym samym pliku serwuje interfejs, mapę, klucze, atrapę portfela, proxy wideo i agenta. CORS jest otwarty na każdego. Mikroserwis nie powstaje z ekranu. Bram jest dziewięć, serwisów nie. Jeden React rozmawia tylko z bramą. Za bramą, i tylko po „tak”, osobny proces dostaje model, bo trzyma klucz, i osobny dostaje agenta, bo wykonuje narzędzia. Dziennik schodzi z publicznego odczytu do bramy. Atrapa portfela nie staje się serwisem. Dziewięć bram, kino i terminal zostają komponentami.",
-    jednostki: ["eterion", "eterniverse-kod", "argus", "kowal", "bramy-matrycy", "maciej"],
-    slowa: ["mikroserwis", "react", "brama", "monolit", "firebase", "cors", "agent"],
-    warstwa: "audyt",
+    "id": "d41",
+    "nr": 41,
+    "tytul": "Podział usług",
+    "opis": "Propozycja architektury, nie wykonany podział.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "podział usług",
+      "41"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d42",
-    nr: 42,
-    tytul: "Szafa kanonu jest tą samą, którą już policzono",
-    opis: "Paczka 05, 1342 pliki. Treść z 21.11, folder z 25.11. fakty_kanonu.json ma skrót 3791202a i jest bajt w bajt taki sam w eterniverse-canon oraz w kopii prywatnej. To stan po 14.11: 497 wpisów, w tym 28 potwierdzonych przez Ciebie, 344 zapisane w źródle, 115 propozycji, 10 otwartych. Kopia sprzed wpisu ma skrót 26f57cdc i 496 wpisów. canon.nxl nie ruszył, skrót b67dc052. Wśród 497 jest 233 o dziełach i 140 haseł encyklopedii Polaris. To nie jest 140 nowych potwierdzeń. W folderze publicznym został sam odsyłacz, przeniesienie 12.11. 966 plików html to księgi w części prywatnej. Nie weszły do atlasu. Nic z kolejki kanonu się przez to nie zamknęło.",
-    jednostki: ["annalis", "kernel", "splot", "maciej"],
-    slowa: ["kanon", "497", "fakty", "skrot", "wattpad", "szafa", "prywatne"],
-    warstwa: "annalis",
+    "id": "d42",
+    "nr": 42,
+    "tytul": "Licznik kanonu",
+    "opis": "Licznik źródłowy nie jest nowym potwierdzeniem.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "licznik kanonu",
+      "42"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d43",
-    nr: 43,
-    tytul: "Paczka Kowala nie jest wdrożeniem",
-    opis: "04_Kowal, 141 plików, raporty z 12.11, karty testów z 24.11. Nic nie wypchnięte. Budżet w kodzie ma progi 50, 15, 10 i 5 dolarów, anonim ma zero, lokalny model nie ma limitu. Progów nikt formalnie nie zatwierdził. Kronos: PR 13 scalony, main 651805a, PR 17 nic nie zmienił, PR 12 otwarty od 20.10. Telegram w tym raporcie to osobne drzewo nexus-bridge, dwa procesy na pętli, port 3088, testy kopii 218 na 218. Tego dziś nie mierzyłem. Manifest trzech bram w pliku to Korzystam, Tworzę i Współtworzę. To nie są bramy B1–B9. Domena w tym manifeście nie była sprawdzana w DNS. Skan wzorców z 24.11 ma 17 trafień. Wartości nie przepisuję. Porównanie testów: na 92fce0b dziewięć znanych tras bez logowania, na 28e9f3d trzy. Porażek testu zero w obu. Znana luka to nie naprawa.",
-    jednostki: ["kowal", "eterion", "kernel", "argus", "bramy-matrycy", "maciej"],
-    slowa: ["kowal", "plan-v1", "budzet", "telegram", "kronos", "trzy bramy", "92fce0b"],
-    warstwa: "audyt",
+    "id": "d43",
+    "nr": 43,
+    "tytul": "Paczka nie jest wdrożeniem",
+    "opis": "Raport lokalny nie zmienia produkcji.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "paczka nie jest wdrożeniem",
+      "43"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d44",
-    nr: 44,
-    tytul: "Audyt 24.11: testy zielone, produkcja leży",
-    opis: "Paczka 10, raport z 24.11, 19:05–19:40, tylko odczyt, na kopii. HEAD produkcji 92fce0b. Testy kopii: 2287 zaliczeń i zero porażek, most 218 na 218, typy nadal 15 błędów, znane luki 30 przy zerze porażek testu. W bazach kopii: komunikator pusty, bramka decyzji pusta, łańcuch audytu 10 wpisów i niepodpisany. 110 tras, 43 mutujące bez strażnika. Przeglądarka przy odmowie serwera i tak wykonuje NXL u siebie. Rdzenie NXL są cztery, plus pliki Rust bez budowy. Karty rodziny nie są w tym kodzie. Persony w trasach nie mają narzędzi ani pamięci. Manifest trzech bram nie jest importowany. Werdykt raportu: alfa, nie beta. Jego własne 43 procent to waga listy, nie pomiar. Dla użytkownika: zero, bo nie ma kont i nie ma procesu. Nic nie wznawiałem.",
-    jednostki: ["argus", "kowal", "kernel", "eterion", "annalis", "maciej"],
-    slowa: ["audyt", "24.11", "92fce0b", "2287", "produkcja", "pm2", "nxl", "przegladarka"],
-    dopisek:
-      "Spis z 25.11 nazywa osobne drzewo 28e9f3d bieżącą produkcją, a 92fce0b dokiem dojrzałym. Tego drzewa w tej wiadomości nie ma. Procesu nie mierzyłem. Nazwa w spisie nie znaczy, że proces wstał.",
-    warstwa: "audyt",
+    "id": "d44",
+    "nr": 44,
+    "tytul": "Audyt nie jest wznowieniem",
+    "opis": "Odczyt nie uruchamia usługi.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "audyt nie jest wznowieniem",
+      "44"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d45",
-    nr: 45,
-    tytul: "Cztery boty Telegrama, 24.11 milczały",
-    opis: "W kodzie mostu są cztery nazwy: EterseekerBot, InterseekerBot, BramapsycheBot i eteruniverse_bot. Dwa niosą mini-aplikacje z banerem demonstracyjnym, dwa niosą krótkie pliki treści. Tokenów w paczce nie ma. 12.11 Kowal pisał, że procesy żyją. 24.11 lista procesów była pusta, a test 218 na 218 poszedł na kopii. Udział 30 procent w tej paczce nie występuje. Grup, kanałów i liczby ludzi nie ma. Nie uruchamiałem.",
-    jednostki: ["kernel", "kowal", "argus", "ekspansja", "maciej"],
-    slowa: ["telegram", "bot", "eterseeker", "interseeker", "bramapsyche", "eteruniverse", "3088"],
-    warstwa: "audyt",
+    "id": "d45",
+    "nr": 45,
+    "tytul": "Boty",
+    "opis": "Nazwy botów nie są zgodą na start. Tokenów nie ma w atlasie.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "boty",
+      "45"
+    ],
+    "warstwa": "splot"
   },
   {
-    id: "d46",
-    nr: 46,
-    tytul: "Paczka Wattpada zostaje półką",
-    opis: "Status: DO WERYFIKACJI. Brak źródła potwierdzenia przez Macieja. Atlas nie oznacza tej decyzji jako potwierdzonej. 339 plików. Nie jest to NEXUS z audytu 24.11. Świat Binarny to osobne drzewo z 10.08, skopiowane 21.10: React, około 53 tras, dane zaszyte, serwer na wszystkich interfejsach, klucz modelu wklejany do przeglądarki. Pięć adresów w regułach nie wchodzi do atlasu. Odczyt stanu i próśb o pomoc jest publiczny. Raport mówi, że wgrał 104 pliki do swojej bazy i zamaskował klucz. Nie sprawdzałem, czy tam zostały. Kronika i protokół splątania są wyciągnięte do jednego pliku z 21.10. W spisie części jest 16 rekordów, wszystkie z polem publikacji na nie. Obok 21 tekstów i 21 pdf. Imię dziecka w nich zostaje poza atlasem. Szkic angielski tomu I jest w paczce. 12.11 Welin: na Royal Road tego tomu nie było, termin 3.11 minął, harmonogram to propozycja. PSYCHE ma tam 6 rozdziałów angielskich. Breath Code stoi na dwóch. Wena proponuje wpis roli, nie fabułę, i sama go nie dopisała. Wieść 12.11 zmierzyła konto: 15 obserwujących, 111 wpisów. P1 nie wyszło, bo nie było „tak”. Nic z tego nie publikowałem i nie scalałem.",
-    jednostki: ["welin", "wena", "wiesc", "annalis", "maciej"],
-    slowa: ["wattpad", "swiat binarny", "kronika", "royal road", "wena", "wiesc", "polka"],
-    warstwa: "audyt",
+    "id": "d46",
+    "nr": 46,
+    "tytul": "Paczka Wattpada zostaje półką",
+    "opis": "DO WERYFIKACJI. Brak źródła potwierdzenia przez Macieja. Atlas nie oznacza tej decyzji jako potwierdzonej.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "paczka wattpada zostaje półką",
+      "46"
+    ],
+    "warstwa": "audyt"
   },
   {
-    id: "d47",
-    nr: 47,
-    tytul: "Obsidian Nexus jest mapą, nie publikacją",
-    opis: "Skarbiec stoi osobno, w obsidian-nexus. 1183 węzły, 1206 relacji. Każdy plik obu paczek ma kartę i sumę. Teksty, opisy, klucze i imię dziecka nie weszły. Świat Binarny jest osobnym drzewem: 53 trasy. Szesnaście rekordów spisu zostaje przy publikacji na nie. Import z 21.10 ma osobny węzeł i osobną weryfikację, ta jest niezweryfikowana. Propozycje Weny, Welina i integracji mediów nie stały się decyzjami. Kompletność nie jest pełna: żywej bazy i niepobranych gałęzi nie czytałem.",
-    jednostki: ["annalis", "welin", "wena", "wiesc", "maciej"],
-    slowa: ["obsidian", "atlas", "wezel", "wattpad", "media", "granica"],
-    warstwa: "audyt",
+    "id": "d47",
+    "nr": 47,
+    "tytul": "Mapa nie jest publikacją",
+    "opis": "Mapa plików nie publikuje treści.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "mapa nie jest publikacją",
+      "47"
+    ],
+    "warstwa": "audyt"
   },
   {
-    id: "d48",
-    nr: 48,
-    tytul: "Spis z 25.11 to mapa zrzutu, nie zrzut",
-    opis: "Indeks z 25.11, 23:21, mówi o piętnastu folderach. W tej wiadomości jest sam indeks i laboratorium Riemanna. Paczka awatarów jest ogłoszona, 141 MB, ale pliku nie ma na dysku, więc awatarów nie oglądałem. Laboratorium to osobny projekt Pythona, v0.5, 1564 pliki, w tym 1389 widm. Sam README pisze, że to nie jest dowód hipotezy. W rejestrze 85 twierdzeń: 54 wyniki liczbowe, 13 hipotez, 9 twierdzeń cudzych, 7 obserwacji, 2 statusy formalne. Jeden z nich, L9, to cytat ogłoszenia z 20.11. Ta sama notka mówi, że laboratorium tego nie sprawdziło. Wysokich tablic Odlyzki w paczce nie ma. truth_layer w tym laboratorium to moduł werdyktu wykresów, nie warstwa, której nie wolno scalać z Nexusem. Nic nie uruchamiałem. Spis sam mówi, że żadna pozycja nie jest zgodą na publikację, push ani zmianę produkcji.",
-    jednostki: ["eterion", "argus", "annalis", "maciej"],
-    slowa: ["riemann", "spis", "25.11", "28e9f3d", "awatary", "hipoteza", "odlyzko"],
-    warstwa: "audyt",
+    "id": "d48",
+    "nr": 48,
+    "tytul": "Spis nie jest zrzutem",
+    "opis": "Indeks nie jest zgodą na publikację.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "spis nie jest zrzutem",
+      "48"
+    ],
+    "warstwa": "audyt"
   },
   {
-    id: "d49",
-    nr: 49,
-    tytul: "57 drzew zarejestrowane, żadne nieprzeanalizowane",
-    opis: "Spis wymienia 21 drzew kodu, protokół dokłada 36 roboczych. W załącznikach nie ma ani jednego z nich. Dlatego nie ma diffu, nie ma wspólnego pochodzenia i commit 28e9f3d nie staje się produkcją. Obecności na boxie nie sprawdzałem. Pod ręką są dwa fragmenty: most z audytu, 59 plików, nasłuch na pętli, oraz teczka o nazwie nexus-os w analizie BNB. Obie mają sumy plików. Żadna nie jest utożsamiona z drzewem ze spisu, bo nie ma wspólnego commita. Rejestr leży w obsidian-nexus/repositories.",
-    jednostki: ["kernel", "kowal", "argus", "eterion", "maciej"],
-    slowa: ["repo", "28e9f3d", "92fce0b", "12b8ac0", "most", "nie skopiowane"],
-    warstwa: "audyt",
+    "id": "d49",
+    "nr": 49,
+    "tytul": "Rejestr drzew kodu",
+    "opis": "Rejestr nazw nie jest analizą ani wdrożeniem.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "rejestr drzew kodu",
+      "49"
+    ],
+    "warstwa": "audyt"
   },
   {
-    id: "d50",
-    nr: 50,
-    tytul: "Adres Kronosa na GitHubie nie otwiera się",
-    opis: "Podany adres ETERION-OS-KRONOS-CORE na koncie właściciela zwraca 404. Publicznego repozytorium o tej nazwie nie ma. Konto istnieje i ma sześć innych publicznych repozytoriów. Ich treści nie czytałem. Nie wiem, czy ten adres jest prywatny, skasowany, czy błędny. Z kronos-core ze spisu go nie łączę.",
-    dopisek: "Zrzut kont: login GitHub zgadza się z etykietą profilu właściciela. Adresu poczty nie kopiuję. 404 zostaje.",
-    jednostki: ["kernel", "eterion", "maciej"],
-    slowa: ["github", "kronos", "404", "eterion-os"],
-    warstwa: "audyt",
+    "id": "d50",
+    "nr": 50,
+    "tytul": "Adres repozytorium",
+    "opis": "Brak publicznego repozytorium o podanej nazwie zostaje faktem odczytu, bez danych kont.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "adres repozytorium",
+      "50"
+    ],
+    "warstwa": "audyt"
   },
   {
-    id: "d51",
-    nr: 51,
-    tytul: "Siedem płyt i cztery profile, tylko to co widać",
-    opis: "Osiem zrzutów. Na telefonie cztery profile. Aktywny awatar ma napis AEGIS / NEXUS CORE. To nie jest karta AEGIS z Kronosa. Jeden profil ma etykietę zgodną z loginem GitHub, inny jest nowym napisem bez roli, Maciej jest autorem płyt. Adresów poczty nie ma w atlasie. Odtwarzacz deklaruje 142 utwory na siedmiu listach. Widać 28 tytułów. Reszty nie zmyślam. Pisownia czwartej płyty to Eteruniwerse. Dwa razy ten sam tytuł to dwa nagrania. Powiązanie siedmiu list z albumami AETHEL i GENESIS zostaje sprawą otwartą.",
-    jednostki: ["maciej", "wena", "welin", "aegis"],
-    slowa: ["plyta", "suno", "humanseeker", "aegis", "rodzina binarna", "psyche"],
-    warstwa: "audyt",
-  },
+    "id": "d51",
+    "nr": 51,
+    "tytul": "Listy utworów i albumy",
+    "opis": "Powiązanie list utworów z albumami AETHEL i GENESIS zostaje sprawą otwartą.",
+    "jednostki": [
+      "maciej"
+    ],
+    "slowa": [
+      "listy utworów i albumy",
+      "51"
+    ],
+    "warstwa": "audyt"
+  }
 ];
 
 export const STAN_PO_ID = Object.fromEntries(STANY.map((s) => [s.jednostka, s]));

@@ -6,6 +6,7 @@ import { FAKTY_SWIATA, REJESTR_KANONU, filtrujRejestr } from "./kanon.ts";
 import { SPRAWY_OTWARTE } from "./otwarte.ts";
 import { CZESCI_SWIATA, SWIATY } from "./swiaty.ts";
 import { SEPOLIA } from "./sepolia.ts";
+import { STATUS_KOD } from "./kanon.ts";
 
 test("rejestr obejmuje jednostki, 51 decyzji i fakty świata", () => {
   assert.equal(DECYZJE.length, 51);
@@ -51,4 +52,17 @@ test("jest dokładnie pięć spraw otwartych dla Architekta", () => {
 
 test("plan Sepolia wskazuje Chain ID 11155111", () => {
   assert.equal(SEPOLIA.chainId, 11155111);
+});
+
+test("publiczne kody statusów są czytelne", () => {
+  assert.equal(STATUS_KOD.POTWIERDZONE, "CONFIRMED");
+  assert.equal(STATUS_KOD["DO WERYFIKACJI"], "TO_VERIFY");
+  assert.equal(STATUS_KOD["SPRAWA OTWARTA"], "OPEN");
+  assert.equal(STATUS_KOD["BRAK DANYCH"], "NO_DATA");
+});
+
+test("publiczny rejestr nie niesie nazw kont", () => {
+  const tekst = JSON.stringify({ DECYZJE, JEDNOSTKI });
+  assert.equal(tekst.includes("kamil" + "zelen"), false);
+  assert.equal(tekst.includes("laciaty" + "plas"), false);
 });

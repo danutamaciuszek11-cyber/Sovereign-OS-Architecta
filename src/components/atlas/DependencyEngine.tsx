@@ -151,7 +151,7 @@ export function DependencyEngine() {
   return (
     <div className="text-[#e8edf5]">
       <p className="mb-3 text-xs text-[#8593a5]">
-        Spis z paczek do 24.11.2026. Żadna kropka nie jest pomiarem z tej chwili. Zielona krawędź znaczyłaby potwierdzenie. Tu jej nie ma.
+        Publiczny widok kierunku. To nie jest inwentarz hosta i nie jest pomiarem z tej chwili.
       </p>
       <div className="mb-3 flex flex-wrap gap-2">
         <input
@@ -232,7 +232,7 @@ export function DependencyEngine() {
             )}
           </div>
           <p className="mt-3 text-xs text-[#8593a5]">
-            Indeks ma 14 stron. To dokumenty, nie serwery. Nie stoją na grafie jako maszyny.
+            Publiczny atlas nie pokazuje serwerów, kont ani portfeli.
           </p>
         </aside>
       </div>

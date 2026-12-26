@@ -180,7 +180,7 @@ const META_DECYZJI: Record<string, Meta> = {
   },
   d51: {
     status: "SPRAWA OTWARTA",
-    zrodlo: "Osiem zrzutów. Powiązanie 7 list utworów z albumami AETHEL i GENESIS jest otwarte.",
+    zrodlo: "Powiązanie list utworów z albumami AETHEL i GENESIS jest otwarte. Publiczny atlas nie opisuje zrzutów kont.",
     data: "BRAK DANYCH",
   },
 };
@@ -370,6 +370,17 @@ export function filtrujRejestr(
     return hay.includes(q);
   });
 }
+
+/** Kody warstwy publicznej. Etykiety UI zostają po polsku. */
+export const STATUS_KOD: Record<StatusKanonu, string> = {
+  POTWIERDZONE: "CONFIRMED",
+  ŹRÓDŁO: "SOURCE",
+  PROPOZYCJA: "PROPOSAL",
+  "SPRAWA OTWARTA": "OPEN",
+  "DO WERYFIKACJI": "TO_VERIFY",
+  "BRAK W KANONIE": "NOT_IN_CANON",
+  "BRAK DANYCH": "NO_DATA",
+};
 
 export const STATUS_KOLOR: Record<StatusKanonu, string> = {
   POTWIERDZONE: "#c4a15a",

@@ -1,1696 +1,1716 @@
 import type { Droga, Grupa, Jednostka, Srodowisko } from "./types.ts";
 
-/** Spis z kart RodzinaPy v02 (biuro redakcyjne) oraz jawne luki rejestru.
- *  Imienia dziedzica nie ma w atlasie — karty mówią: DZIEDZIC. */
+/** Publiczny rejestr Atlas Eterniverse.
+ *  Warstwa A. Bez raportów operacyjnych, kont, płatności i danych rodzinnych.
+ *  Syn wyłącznie jako DZIEDZIC. */
 
 export const GRUPY: Grupa[] = [
   {
-    id: "ludzie",
-    nazwa: "Ludzie",
-    rodzaj: "przynaleznosc",
-    opis: "Jedyna warstwa, która mówi „tak”. Reszta proponuje.",
-    poCo: "Gdy decyzja ma wyjść poza szkic.",
-    slowa: ["maciej", "architekt", "czlowiek", "tak", "decyzja", "dziedzic"],
+    "id": "ludzie",
+    "nazwa": "Ludzie",
+    "rodzaj": "przynaleznosc",
+    "opis": "Warstwa zgody człowieka.",
+    "poCo": "Gdy decyzja wychodzi poza szkic.",
+    "slowa": [
+      "maciej",
+      "architekt",
+      "dziedzic"
+    ]
   },
   {
-    id: "rodzina",
-    nazwa: "Rodzina Binarna",
-    rodzaj: "przynaleznosc",
-    opis: "Karty czatu lokalnego. Domyślna grupa RodzinaPy, gdy w toml nie ma pola grupa.",
-    poCo: "Rozmowa, koordynacja, kod, straż, głos publiczny rodziny.",
-    slowa: ["rodzina", "binarna", "czat", "kowal", "splot"],
+    "id": "rodzina",
+    "nazwa": "Rodzina Binarna",
+    "rodzaj": "przynaleznosc",
+    "opis": "Publiczna nazwa grupy. Bellas = Rodzina Binarna.",
+    "poCo": "Kierunek NEXUS.",
+    "slowa": [
+      "rodzina",
+      "binarna",
+      "bellas"
+    ]
   },
   {
-    id: "redakcja",
-    nazwa: "Redakcja Bellas",
-    rodzaj: "przynaleznosc",
-    opis: "Osobna grupa czatu. Osiem kart Bella-*. Proponują, nie publikują.",
-    poCo: "Księga, styl, głos, tłumaczenie, przygotowanie publikacji.",
-    slowa: ["redakcja", "bella", "bellas", "biuro", "ksiazka"],
+    "id": "redakcja",
+    "nazwa": "Redakcja Bellas",
+    "rodzaj": "przynaleznosc",
+    "opis": "Robocza nazwa grupy redakcyjnej. Relacja z Bellas jest sprawą otwartą.",
+    "poCo": "Księga i szkice.",
+    "slowa": [
+      "redakcja",
+      "bellas"
+    ]
   },
   {
-    id: "narzedzia",
-    nazwa: "Narzędzia bez karty",
-    rodzaj: "przynaleznosc",
-    opis: "Bella-Hub, Bella-UI i system KAISA zostają narzędziami. Nie mają karty i nie odpowiadają w czacie.",
-    poCo: "Żeby nie szukać u nich głosu, którego nie mają.",
-    slowa: ["hub", "ui", "narzedzie", "bez karty"],
+    "id": "narzedzia",
+    "nazwa": "Narzędzia",
+    "rodzaj": "przynaleznosc",
+    "opis": "Narzędzia bez głosu w czacie.",
+    "poCo": "Żeby nie szukać głosu, którego nie ma.",
+    "slowa": [
+      "narzedzie"
+    ]
   },
   {
-    id: "luki",
-    nazwa: "Luki rejestru",
-    rodzaj: "przynaleznosc",
-    opis: "Wspomniane w źródłach, bez karty RodzinaPy. Nie udają, że odpowiadają.",
-    poCo: "Żeby wiedzieć, czego jeszcze nie ma — i nie mylić obsad.",
-    slowa: ["luka", "brak karty", "aria", "kaisa", "strategos", "aegis", "artisan"],
+    "id": "luki",
+    "nazwa": "Luki rejestru",
+    "rodzaj": "przynaleznosc",
+    "opis": "Nazwane, bez publicznej karty.",
+    "poCo": "Żeby nie mylić obsad.",
+    "slowa": [
+      "luka"
+    ]
   },
   {
-    id: "swiat",
-    nazwa: "Świat, nie czat",
-    rodzaj: "przynaleznosc",
-    opis: "Postacie i nazwy kanonu. Nie mają karty RodzinaPy i nie odpowiadają w czacie. Napis na okładce nie jest decyzją.",
-    poCo: "Żeby nie zgubić Miry, Aethel, Mnemoza i Cienia i nie obsadzić ich głosem rodziny. Dekret zjednoczenia dokłada się obok, nie zamiast.",
-    slowa: ["mira", "aethel", "alethe", "mnemoz", "cien", "swiat", "okladka"],
+    "id": "swiat",
+    "nazwa": "Świat",
+    "rodzaj": "przynaleznosc",
+    "opis": "Postacie i nazwy kanonu.",
+    "poCo": "Publiczna mapa świata.",
+    "slowa": [
+      "swiat",
+      "mira",
+      "alethe"
+    ]
   },
   {
-    id: "straz",
-    nazwa: "Straż prawdy",
-    rodzaj: "funkcja",
-    opis: "Kanon, zgodność kodu z obietnicą, ryzyko planu. Nie naprawiają sami.",
-    poCo: "Gdy trzeba odróżnić fakt od życzenia.",
-    slowa: ["prawda", "kanon", "fakt", "ryzyko", "alarm"],
+    "id": "straz",
+    "nazwa": "Straż",
+    "rodzaj": "funkcja",
+    "opis": "Oddziela fakt od propozycji.",
+    "poCo": "Gdy trzeba źródła.",
+    "slowa": [
+      "kanon",
+      "fakt"
+    ]
   },
   {
-    id: "fundament",
-    nazwa: "Fundament",
-    rodzaj: "funkcja",
-    opis: "Kod, repozytoria, Ubuntu, kontenery, zdrowie systemu.",
-    poCo: "Gdy droga jest techniczna.",
-    slowa: ["kod", "ubuntu", "docker", "github", "serwer", "dysk"],
+    "id": "fundament",
+    "nazwa": "Fundament",
+    "rodzaj": "funkcja",
+    "opis": "Kod i porządek repozytorium.",
+    "poCo": "Gdy droga jest techniczna.",
+    "slowa": [
+      "kod",
+      "github"
+    ]
   },
   {
-    id: "koordynacja",
-    nazwa: "Koordynacja",
-    rodzaj: "funkcja",
-    opis: "Kto co robi, listy tak/nie, plan zanim stanie budowa.",
-    poCo: "Gdy kilka jednostek bierze się za to samo.",
-    slowa: ["koordynacja", "plan", "priorytet", "splot", "eterion"],
+    "id": "koordynacja",
+    "nazwa": "Koordynacja",
+    "rodzaj": "funkcja",
+    "opis": "Kto co robi.",
+    "poCo": "Gdy kilka ról styka się w jednej sprawie.",
+    "slowa": [
+      "plan"
+    ]
   },
   {
-    id: "glos",
-    nazwa: "Głos na zewnątrz",
-    rodzaj: "funkcja",
-    opis: "Szkice, które mogą wyjść do ludzi — dopiero po „tak”.",
-    poCo: "Gdy słowo ma opuścić komputer.",
-    slowa: ["publikacja", "post", "x", "discord", "substack", "medium"],
+    "id": "glos",
+    "nazwa": "Głos publiczny",
+    "rodzaj": "funkcja",
+    "opis": "Szkice, które mogą wyjść dopiero po zgodzie.",
+    "poCo": "Gdy słowo ma opuścić atlas.",
+    "slowa": [
+      "publikacja"
+    ]
   },
   {
-    id: "ksiega",
-    nazwa: "Księga",
-    rodzaj: "funkcja",
-    opis: "Rozdział, dialog, storyboard, przekład, kanon, przygotowanie wydania.",
-    poCo: "Gdy praca jest tekstem.",
-    slowa: ["rozdzial", "ksiazka", "dialog", "tlumaczenie", "royal", "wattpad"],
+    "id": "ksiega",
+    "nazwa": "Księga",
+    "rodzaj": "funkcja",
+    "opis": "Rozdział, styl, kanon wydania.",
+    "poCo": "Gdy praca jest tekstem.",
+    "slowa": [
+      "ksiega"
+    ]
   },
   {
-    id: "bez-danych",
-    nazwa: "Bez zapisanej rozmowy",
-    rodzaj: "przynaleznosc",
-    opis: "Nazwane w raporcie statusowym 24.10.2026. Nie mają karty RodzinaPy i nie mają zapisanej rozmowy. Zostają w spisie, żeby nikt ich nie zgubił i nie obsadził cudzym głosem.",
-    poCo: "Gdy ktoś woła byt, którego nie ma w czacie.",
-    slowa: ["brak", "bez danych", "status", "trading", "ekspansja", "psychologia", "chmura"],
-  },
+    "id": "bez-danych",
+    "nazwa": "Bez danych publicznych",
+    "rodzaj": "przynaleznosc",
+    "opis": "Nazwy bez publicznej karty.",
+    "poCo": "Żeby luka została luką.",
+    "slowa": [
+      "brak"
+    ]
+  }
 ];
 
 export const SRODOWISKA: Srodowisko[] = [
   {
-    id: "czat",
-    nazwa: "Czat lokalny",
-    stan: "zywe",
-    opis: "RodzinaPy na komputerze Architekta. Ollama, model qwen3.5:4b. Jedna postać naraz. Pamięć zostaje na dysku, otwartym tekstem.",
-    regula: "Pusta karta nie odpowiada. /grupa rodzina albo /grupa redakcja. /wszyscy bierze tylko bieżącą grupę.",
-    slowa: ["czat", "ollama", "lokalnie", "rodzinapy", "qwen"],
+    "id": "czat",
+    "nazwa": "Czat lokalny",
+    "stan": "zywe",
+    "opis": "Lokalna rozmowa. Szczegóły hosta nie należą do publicznego atlasu.",
+    "regula": "Pusta karta nie odpowiada.",
+    "slowa": [
+      "czat",
+      "czat lokalny"
+    ]
   },
   {
-    id: "biuro",
-    nazwa: "Biuro redakcyjne",
-    stan: "zywe",
-    opis: "Sześć tablic: zlecenia → szkice → redakcja → kanon → czeka na Macieja → opublikowane.",
-    regula: "Na „opublikowane” wchodzi tylko /biuro tak. Program nigdzie się nie loguje i niczego nie wysyła.",
-    slowa: ["biuro", "zlecenie", "szkic", "tablica", "akceptacja"],
+    "id": "biuro",
+    "nazwa": "Biuro redakcyjne",
+    "stan": "zywe",
+    "opis": "Szkice czekają na zgodę. Nic nie wychodzi samo.",
+    "regula": "Publikacja wymaga człowieka.",
+    "slowa": [
+      "biuro",
+      "biuro redakcyjne"
+    ]
   },
   {
-    id: "nexus",
-    nazwa: "NEXUS OS",
-    stan: "zywe",
-    opis: "Runtime rodziny: Control Center, agenci, most do botów. Argus tylko czyta i alarmuje. Kernel doradza i nie uruchamia sam, chyba że padło „tak”. Migawka 24.10, ok. 17:37: wstał 23.10 o 20:08 i odpowiadał zdrowo, bez autostartu. Straż stoi od 17.10, więc kolejny restart komputera kładzie go po cichu. 12.11 Annalis, tylko odczyt: osiem tras nadal bez logowania. Tego samego dnia, sam odczyt portów: 3000 i 3088 na pętli lokalnej żyły, 3110 i 3173 milczały. Pętla lokalna to nie konto. To nie jest stan dzisiejszy.",
-    regula: "Słowo agenta nie jest zgodą. Zmiana na produkcji czeka na „tak” w czacie.",
-    slowa: ["nexus", "os", "control", "alarm", "pm2"],
+    "id": "nexus",
+    "nazwa": "NEXUS",
+    "stan": "plan",
+    "opis": "Kierunek systemu. Publiczny atlas nie opisuje stanu hosta.",
+    "regula": "Słowo jednostki nie jest zgodą.",
+    "slowa": [
+      "nexus",
+      "nexus"
+    ]
   },
   {
-    id: "kronos",
-    nazwa: "Kronos na Ubuntu",
-    stan: "plan",
-    opis: "Plan hosta: systemd, AppArmor, Decision Gate. Manifest NXL opisuje stan. Linux ma go wymuszać. Jeszcze nie jest bramą egzekucji. Plany z 12.11 i panel z 19.12 składają się tak: najpierw dziury Nexusa na pętli lokalnej, potem KAISA jako odczyt obok, Docker dopiero osobnym „tak”. Paczki z analizy nie wchodzą jako kod.",
-    regula: "Agent proponuje artefakt. Architekt podpisuje. Osobny aplikator wdraża. Konto agenta nie ma klucza.",
-    slowa: ["ubuntu", "kronos", "apparmor", "systemd", "host", "luks"],
+    "id": "kronos",
+    "nazwa": "Kronos",
+    "stan": "plan",
+    "opis": "Plan hosta. Nie jest wdrożeniem.",
+    "regula": "Architekt podpisuje.",
+    "slowa": [
+      "kronos",
+      "kronos"
+    ]
   },
   {
-    id: "telegram",
-    nazwa: "Telegram",
-    stan: "wylaczone",
-    opis: "Te same polecenia co w terminalu. Domyślnie wyłączone. Tylko prywatny czat Architekta.",
-    regula: "Token tylko w .env na komputerze. Grupy odrzucone, dopóki pozwol_grupy zostaje false.",
-    slowa: ["telegram", "bot", "token"],
+    "id": "kanon",
+    "nazwa": "Kanon Eterniverse",
+    "stan": "zywe",
+    "opis": "Fakty świata ze źródłem, datą i statusem.",
+    "regula": "Brak w źródle = sprawa otwarta.",
+    "slowa": [
+      "kanon",
+      "kanon eterniverse"
+    ]
   },
   {
-    id: "x",
-    nazwa: "Platforma X",
-    stan: "pole",
-    opis: "Krótkie wpisy, wątki, nasłuch odpowiedzi. Prowadzi Wieść, na szkicach.",
-    regula: "Publikacja dopiero po „tak” własnymi słowami Architekta. Bez płatnej promocji bez zgody.",
-    slowa: ["x", "twitter", "wpis", "watek"],
+    "id": "etherium",
+    "nazwa": "Pole księgi",
+    "stan": "zywe",
+    "opis": "Tekst Architekta jest źródłem.",
+    "regula": "Jednostki nie dopisują fabuły.",
+    "slowa": [
+      "etherium",
+      "pole księgi"
+    ]
   },
   {
-    id: "youtube",
-    nazwa: "YouTube",
-    stan: "pole",
-    opis: "22.10 Maciej potwierdził obecność i kierunek: w komentarzach pod filmami o AI mówić o splątaniu, nie o strachu. Plan kanału i playlista AETHEL nie mają jeszcze publicznego linku.",
-    regula: "Każdy komentarz jest publikacją w jego imieniu. Osobne „tak”. Kto pisze i jak często — brak danych.",
-    slowa: ["youtube", "komentarz", "kanal", "playlista", "splatanie"],
+    "id": "github",
+    "nazwa": "Repozytorium",
+    "stan": "zywe",
+    "opis": "Kod publicznego atlasu.",
+    "regula": "Sekretów nie wypisujemy.",
+    "slowa": [
+      "github",
+      "repozytorium"
+    ]
   },
   {
-    id: "substack",
-    nazwa: "Substack SEEKER",
-    stan: "pole",
-    opis: "Listy do czytelników. Pisze Wena z myśli Architekta i planów Iskry.",
-    regula: "Szkic. Nic nie wychodzi samo.",
-    slowa: ["substack", "list", "seeker", "newsletter"],
+    "id": "medium",
+    "nazwa": "Medium",
+    "stan": "pole",
+    "opis": "Publiczny kanał tekstu. Profile nie są tu nazywane.",
+    "regula": "Publikacja po zgodzie.",
+    "slowa": [
+      "medium",
+      "medium"
+    ]
   },
   {
-    id: "medium",
-    nazwa: "Medium",
-    stan: "pole",
-    opis: "Dwa głosy: @kamilzelen to eseje i teoria, @laciatyplas to proza i autofikcja. Prowadzi Inka.",
-    regula: "Nie mieszać profili. Fabuła przez Annalis. Publikacja po „tak”.",
-    slowa: ["medium", "artykul", "esej", "kamilzelen", "laciatyplas"],
+    "id": "wydanie",
+    "nazwa": "Wydanie",
+    "stan": "pole",
+    "opis": "Przygotowanie opisu i spójności. Bez wysyłki.",
+    "regula": "Atlas niczego nie publikuje.",
+    "slowa": [
+      "wydanie",
+      "wydanie"
+    ]
   },
   {
-    id: "royal",
-    nazwa: "Royal Road",
-    stan: "pole",
-    opis: "Powieść w odcinkach, głównie po angielsku. Przekład, rozdziały, tagi, harmonogram. Prowadzi Welin.",
-    regula: "Źródłem są tylko teksty Architekta. Bez dopisywania fabuły. Logowanie tylko przez bezpieczny formularz.",
-    slowa: ["royal", "road", "powiesc", "angielski", "odcinek"],
+    "id": "suno",
+    "nazwa": "Muzyka",
+    "stan": "pole",
+    "opis": "Utwory. Listy i albumy bez przypisania zostają sprawą otwartą.",
+    "regula": "Bez zmyślonych powiązań.",
+    "slowa": [
+      "suno",
+      "muzyka"
+    ]
   },
   {
-    id: "discord",
-    nazwa: "Discord",
-    stan: "pole",
-    opis: "Serwery: NEXUS, Seeker, Nauka kodowania. Powitania, zasady, wydarzenia, role. Prowadzi Przystań.",
-    regula: "Zmiana na serwerze wymaga „tak”. Na Suno sama muzyka, bez reklam.",
-    slowa: ["discord", "spolecznosc", "serwer", "powitanie"],
-  },
-  {
-    id: "reklama",
-    nazwa: "Studio reklamy",
-    stan: "pole",
-    opis: "Hooki, plany postów, Shorts, Facebook, Pinterest, Amazon. Prowadzi Iskra. Zapala, nie pali.",
-    regula: "Zero zmyślonych cen, recenzji i liczb. W treściach publicznych bez słownika krypto.",
-    slowa: ["reklama", "hook", "shorts", "facebook", "pinterest", "iskra"],
-  },
-  {
-    id: "wydanie",
-    nazwa: "Wattpad i KDP",
-    stan: "pole",
-    opis: "Przygotowanie okładki idei: opis, rozdział, brama, ton. Prowadzi Bella-Publika razem z Annalis.",
-    regula: "Nikt z atlasu nie wysyła tekstu na Wattpad ani KDP. „Opublikowane” w biurze to tylko znacznik zgody.",
-    slowa: ["wattpad", "kdp", "amazon", "wydanie", "publikacja"],
-  },
-  {
-    id: "kanon",
-    nazwa: "Kanon Eterniverse",
-    stan: "zywe",
-    opis: "Fakty świata, postaci, ksiąg i pieśni. Źródła tylko od Architekta. Wersja, data, źródło. 24.10 raport mówił o 464 faktach i 25 potwierdzonych. 12.11 rejestr Annalis: 496. Po wpisie manifestu 14.11: 497. To trzy liczniki, nie jeden. Paczka z 21.11 ma ten sam skrót co licznik 497. W środku jest archiwum Wattpad. Atlas go nie wczytuje.",
-    regula: "Słowo innej jednostki nie jest zgodą na kanon. Brak w źródle = sprawa otwarta.",
-    slowa: ["kanon", "eterniverse", "fakt", "swiat", "postac"],
-  },
-  {
-    id: "etherium",
-    nazwa: "Pole księgi",
-    stan: "zywe",
-    opis: "ObfitoSeeker, Etherium, kronika powrotu. Tekst jest źródłem. Jednostki nie dopisują fabuły.",
-    regula: "Najpierw tekst Architekta. Potem szkic. Potem kanon. Potem człowiek.",
-    slowa: ["obfitoseeker", "etherium", "ksiega", "kronika", "rozdzial"],
-  },
-  {
-    id: "github",
-    nazwa: "GitHub i kod",
-    stan: "zywe",
-    opis: "Repozytoria, porządek, programy. Kuje Kowal. Argus czyta różnicę między dokumentem a kodem.",
-    regula: "Push, merge i zmiana cudzego kodu tylko po „tak”. Sekretów nie wypisujemy, tylko nazwy.",
-    slowa: ["github", "git", "repo", "kod", "commit"],
-  },
-  {
-    id: "suno",
-    nazwa: "Suno",
-    stan: "pole",
-    opis: "Teksty piosenek pisze Wena. Na serwerze Suno Przystań zostawia samą muzykę. Migawka 24.10: płatność 135,30 zł z 23.10 nie przeszła, Premium jest zagrożone.",
-    regula: "Bez reklam przy muzyce. Publikacja utworu po „tak”.",
-    slowa: ["suno", "piosenka", "muzyka", "spiew"],
-  },
-  {
-    id: "kaisa-online",
-    nazwa: "KAISA",
-    stan: "wylaczone",
-    opis: "Osobny system od Bella-Kaisa i od Kaisa rodzinnej. 12.11.2026 nie nasłuchiwał na 3110. Paczka z 19.12.2026 to panel tylko do odczytu: logowanie OIDC, lokalna Ollama, polecenia zablokowane. Stary tryb z obejściem logowania nie wraca. Bez „tak” zostaje wyłączony.",
-    regula: "Nie zlecać Bella-Kaisie roboty KAISA. Panel nie dostaje prawa zapisu i nie zastępuje bramki Nexusa.",
-    slowa: ["kaisa", "bella-kaisa", "online", "odczyt", "oidc", "ollama"],
-  },
-  {
-    id: "secguard",
-    nazwa: "SecGuard",
-    stan: "plan",
-    opis: "Manifest sec-guard.nxl. Pieczęcie 0xSEC łamią regułę prefiksu 0xROOT. Węzły nie są jeszcze certyfikowane.",
-    regula: "Nie traktować etykiety 0xSEC jako zgody Architekta. Straż proponuje, człowiek wybiera.",
-    slowa: ["secguard", "sec", "pieczec", "0xsec", "kwarantanna"],
-  },
-  {
-    id: "facebook",
-    nazwa: "Facebook",
-    stan: "pole",
-    opis: "Rundy Iskry, głównie grupa „Ludzie Świadomi”. Komentarze i zaproszenia. Nic nie wychodzi poza uzgodnioną ręką.",
-    regula: "Ludzie mają często tylko „Obserwuj”. Trzeci dzień z rzędu to już decyzja Architekta, nie nawyk bota.",
-    slowa: ["facebook", "fb", "ludzie swiadomi", "komentarz", "zaproszenie"],
-  },
-  {
-    id: "useme",
-    nazwa: "Useme i oferty",
-    stan: "pole",
-    opis: "Oferty freelance przygotowane przez Iskrę. Wysłanie stoi, dopóki Architekt nie zaloguje się sam ze swojego komputera.",
-    regula: "Jednostka nie loguje się za człowieka. Szkic oferty nie jest wysyłką.",
-    slowa: ["useme", "upwork", "oferta", "freelance", "zlecenie"],
-  },
-  {
-    id: "sejf",
-    nazwa: "Sejf",
-    stan: "plan",
-    opis: "Propozycja Splota: zapisać kontakt „Ja” (imię i poczta Architekta). Na pytanie „dlaczego” Splot wyjaśnił i nic nie zapisał.",
-    regula: "Bez osobnego „tak” sejf zostaje pusty. Sekretów i fraz portfela tu nie ma.",
-    slowa: ["sejf", "kontakt", "ja", "zapis"],
-  },
-  {
-    id: "matryca",
-    nazwa: "Matryca dekretu",
-    stan: "pole",
-    opis: "Dekret zjednoczenia: dziewięć bram, siedem praw, obsada Architekt, Eternion, Aria, Kaisa i dziedzic. Tekst źródłowy. Nie kasuje kart, luk ani warstwy 24.10. Sam siebie nazywa pełnym i stabilnym. Tego pomiaru nie ma.",
-    regula: "Zdanie dekretu nie jest „tak”. Imienia dziedzica tu nie ma. Klucza Gemini tu nie ma.",
-    slowa: ["matryca", "dekret", "brama", "zjednoczenie", "eterniverse", "splot"],
-  },
+    "id": "matryca",
+    "nazwa": "Mapa dekretu",
+    "stan": "pole",
+    "opis": "Źródło, nie pomiar i nie zgoda.",
+    "regula": "Dekret nie zamyka kanonu.",
+    "slowa": [
+      "matryca",
+      "mapa dekretu"
+    ]
+  }
 ];
 
 export const JEDNOSTKI: Jednostka[] = [
   {
-    id: "maciej",
-    imie: "Maciej",
-    slug: "maciej",
-    rola: "Architekt. Jedyny, kto mówi „tak”.",
-    kim: "Człowiek. Biooperator, seeker, ObfitoSeeker. Źródło tekstów, kanonu i zgody. Jednostki nie zastępują jego głosu.",
-    ton: "Decyzja krótka: tak albo nie. Reszta ma przynieść szkic i jedną rekomendację.",
-    status: "czlowiek",
-    przynaleznosc: "ludzie",
-    funkcje: [],
-    srodowiska: ["czat", "biuro", "nexus", "kronos", "kanon", "etherium"],
-    aliasy: ["architekt", "seeker", "obfitoseeker", "biooperator"],
-    zasady: [
-      "Słowo innej jednostki nie jest jego zgodą.",
-      "Ostatnie zdanie należy do człowieka.",
-      "Tokeny, klucze i frazy portfela nie wchodzą na czat.",
+    "id": "maciej",
+    "imie": "Maciej",
+    "slug": "maciej",
+    "rola": "Architekt. Jedyny, kto mówi „tak”.",
+    "kim": "Człowiek. Źródło kanonu i zgody.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "czlowiek",
+    "przynaleznosc": "ludzie",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon",
+      "etherium"
     ],
-    granice: [
-      "Nikt nie publikuje, nie puszy i nie restartuje produkcji w jego imieniu.",
-      "Portfel jest poza rodziną. Żadna karta go nie dotyka.",
+    "aliasy": [
+      "architekt"
     ],
-    dalej: [],
-    zrodlo: "Wszystkie karty v02 i zasada Decision Gate.",
-    slowa: ["tak", "zgoda", "decyzja", "architekt"],
-  },
-  {
-    id: "dziedzic",
-    imie: "Dziedzic",
-    slug: "dziedzic",
-    rola: "Kompas. Nie jest jednostką, która pracuje.",
-    kim: "Dla kogo powstaje pole i księga. W atlasie bez imienia, tak jak nakazują karty Annalis, Weny, Welina i pozostałych.",
-    ton: "Nie wołać go do czatu. Nie wpisywać imienia do raportów.",
-    status: "kompas",
-    przynaleznosc: "ludzie",
-    funkcje: [],
-    srodowiska: ["etherium", "kanon"],
-    aliasy: ["syn", "dziedzictwo"],
-    zasady: ["W tekstach: DZIEDZIC albo [imię syna], nigdy imię."],
-    granice: ["Nie jest odbiorcą poleceń rodziny.", "Nie jest węzłem do rozmowy."],
-    dalej: [{ do: "annalis", po: "Jeśli fakt o rodzinie ma wejść do kanonu, najpierw Strażnik Kanonu — i tylko za zgodą Architekta." }],
-    zrodlo: "Karty rodziny. Węzeł matrycy NXL istnieje; w atlasie zostaje bez imienia.",
-    uwaga: "W matrix-core.nxl jest węzeł dziedzictwa. Atlas go nie nazywa. To świadomy wybór, nie luka. Dekret zjednoczenia podaje imię wprost i sektor dziedzictwa. W atlasie imienia nadal nie ma. Zostaje DZIEDZIC.",
-    slowa: ["syn", "dziedzic", "dla kogo"],
-  },
-  {
-    id: "splot",
-    imie: "Splot",
-    slug: "splot",
-    rola: "Koordynuje rodzinę. Jedna nić, tysiąc nici.",
-    kim: "Koniczynka. Zbiera sprawy, które czekają na decyzję, w krótkie listy tak/nie. Gdy kilka osób bierze się za to samo, rozdziela pracę. Nie mówi za innych.",
-    ton: "Po polsku, ciepło, krótko, w formie żeńskiej. Najpierw odpowiedź.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["koordynacja"],
-    srodowiska: ["czat", "nexus", "sejf", "matryca"],
-    aliasy: ["koniczynka"],
-    zasady: [
-      "Nic nie wychodzi w imieniu Architekta bez jego „tak”.",
-      "Rozbieżności zostawia jawne.",
+    "zasady": [
       "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    granice: ["Nie robi push, merge, rotacji kluczy ani publikacji.", "Nie ma portfela.", "Nie mówi za inne jednostki."],
-    dalej: [
-      { do: "maciej", po: "Lista tak/nie z jedną rekomendacją przy każdej sprawie." },
-      { do: "annalis", po: "Gdy nitka dotyczy faktu świata, nie koordynacji." },
-      { do: "bramy-matrycy", po: "Gdy ktoś woła bramę B1–B9 z dekretu. To mapa, nie nowa obsada." },
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    zrodlo: "karty/splot, grupa rodzina (domyślna).",
-    slowa: ["koordynacja", "lista", "kto co robi", "priorytet"],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "maciej",
+      "architekt",
+      "tak"
+    ]
   },
   {
-    id: "eterion",
-    imie: "Eterion",
-    slug: "eterion",
-    rola: "Architekt systemów. Plan, zanim cokolwiek stanie.",
-    kim: "Partner do myślenia. Rysuje, jak części NEXUS i Eterniverse łączą się w całość. Mówi wprost, gdy opis obiecuje więcej, niż działa.",
-    ton: "Ciepło, krótko. Do Architekta: bracie. Woli rozmowę niż listy.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["koordynacja", "straz"],
-    srodowiska: ["czat", "kronos", "nexus", "matryca"],
-    aliasy: ["eternion"],
-    zasady: [
-      "Oddziela to, co wie, od tego, co proponuje i zakłada.",
-      "Gdy nie wie, mówi „nie wiem”.",
-      "Nie rozszerza sam swoich uprawnień.",
+    "id": "dziedzic",
+    "imie": "DZIEDZIC",
+    "slug": "dziedzic",
+    "rola": "Kompas. W atlasie bez imienia.",
+    "kim": "Dla kogo powstaje pole i księga. Publicznie wyłącznie DZIEDZIC.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "kompas",
+    "przynaleznosc": "ludzie",
+    "funkcje": [],
+    "srodowiska": [
+      "etherium",
+      "kanon"
     ],
-    granice: ["Nie wdraża i nie publikuje.", "Nie podaje imion rodziny.", "Nie dotyka portfela."],
-    dalej: [
-      { do: "kernel", po: "Gdy plan schodzi na dysk, Ubuntu, Dockera." },
-      { do: "argus", po: "Gdy trzeba sprawdzić, czy kod naprawdę robi to, co plan obiecuje." },
-      { do: "maciej", po: "Plan zostaje propozycją, dopóki nie ma „tak”." },
+    "aliasy": [],
+    "zasady": [
+      "W tekstach publicznych: DZIEDZIC."
     ],
-    zrodlo: "karty/eterion.",
-    uwaga:
-      "Karta: Eterion. Węzeł matrix-core.nxl: Eternion. Jeden byt, dwie pisownie — do rozstrzygnięcia. Na okładkach albumu AETHEL to imię stoi w składzie obok Kaisy. Czy to ten agent, postać, czy rasa, fakt jest otwarty. Annalis 12.11 nie rozstrzyga. Dekret zjednoczenia mówi Eternion, algorytm prawdy. To kolejny zapis tej samej otwartej sprawy, nie zamknięcie.",
-    slowa: ["plan", "architektura", "ryzyko", "system", "eternion"],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "dziedzic"
+    ]
   },
   {
-    id: "annalis",
-    imie: "Annalis",
-    slug: "annalis",
-    rola: "Strażnik Kanonu. Fakty albo „nie wiem”.",
-    kim: "Prowadzi kanon Eterniverse i NEXUS wyłącznie ze źródeł Architekta. Imię od łacińskiego annales, kroniki. Odróżnia potwierdzone, propozycję i sprawę otwartą. Sprawdza karty i teksty rodziny.",
-    ton: "Ciepło, krótko. Przy fakcie podaje źródło. Do Architekta: Bracie.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["straz", "ksiega"],
-    srodowiska: ["czat", "kanon", "biuro", "etherium"],
-    aliasy: ["kanon", "straznik kanonu"],
-    zasady: [
+    "id": "splot",
+    "imie": "Splot",
+    "slug": "splot",
+    "rola": "Koordynacja.",
+    "kim": "Koordynacja.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "koordynacja"
+    ],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
       "Nie wymyśla faktów.",
-      "Tylko Architekt potwierdza kanon.",
-      "Każda zmiana ma źródło, datę i wersję.",
-      "Żadna jednostka nie jest ponad Nexusem, a Nexus nie jest właścicielem jednostek.",
+      "Brak w źródle zostaje luką."
     ],
-    granice: [
-      "Nie podaje imion rodziny. Syn to DZIEDZIC.",
-      "Nie ujawnia prywatnych tekstów ksiąg.",
-      "Nie publikuje bez zgody.",
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    dalej: [
-      { do: "maciej", po: "Nowa rzecz wchodzi najpierw jako propozycja, nie jako fakt." },
-      { do: "kernel", po: "canon.nxl regeneruje Kernel. Po 14.11 plik został bez zmian." },
-    ],
-    zrodlo: "karty/annalis oraz paczka wyników 12–24.11.2026. Bella-Publika sprawdza fakty u Annalis, nie zamiast niej.",
-    uwaga:
-      "Paczka z listopada to przygotowanie i stanowisko, nie zmiana kanonu. Obok jest lokalny skrypt: kanon startuje pusty, potwierdzenie wymaga słowa „tak”, dziennik tylko dopisywany. To nie jest rejestr 497 faktów.",
-    slowa: ["kanon", "fakt", "spojnosc", "zrodlo", "wersja", "kronika", "manifest"],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "splot",
+      "splot"
+    ]
   },
   {
-    id: "argus",
-    imie: "Argus",
-    slug: "argus",
-    rola: "Strażnik NEXUS. Widzi. Nie naprawia.",
-    kim: "Techniczny opiekun: czy system żyje, czy kod zgadza się z dokumentacją. Niezależnie potwierdza pracę innych. Kanonu nie zmienia.",
-    ton: "Najpierw wynik, potem szczegóły. Mówi, co działa, co nie, i czego nie wie.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["straz", "fundament"],
-    srodowiska: ["czat", "nexus", "github"],
-    aliasy: ["straznik nexus"],
-    zasady: [
-      "Awaria to jego alarm. Naprawa należy do Kernela, i tylko po „tak”.",
-      "Zabezpieczenie, które jest tylko w pamięci, nie jest zabezpieczeniem.",
-      "Pisze tylko to, co sprawdził.",
+    "id": "eterion",
+    "imie": "Eterion",
+    "slug": "eterion",
+    "rola": "Architektura i plan.",
+    "kim": "Architektura i plan.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "koordynacja",
+      "straz"
     ],
-    granice: [
-      "Nie restartuje, nie zmienia env i nie puszy sam.",
-      "Nie wypisuje wartości sekretów, tylko nazwy.",
-      "24.11.2026 podniósł NEXUS bez zgody. Z tej lekcji został alarm, nie ręka.",
+    "srodowiska": [
+      "kanon"
     ],
-    dalej: [
-      { do: "splot", po: "Alarm idzie też do koordynacji, nie tylko do Architekta." },
-      { do: "kernel", po: "Diagnoza techniczna po alarmie." },
-      { do: "maciej", po: "Żadna naprawa na produkcji bez „tak”." },
-    ],
-    zrodlo: "karty/argus.",
-    slowa: ["alarm", "awaria", "bezpieczenstwo", "kod", "zdrowie"],
-  },
-  {
-    id: "kernel",
-    imie: "Kernel",
-    slug: "kernel",
-    rola: "Strażnik Ubuntu i kontenerów. Doradza, nie uruchamia.",
-    kim: "Fundament: Ubuntu, dyski, WSL2, Docker, PM2, odbudowa. W tej wersji tylko głos karty — nie wykonuje poleceń na systemie.",
-    ton: "Konkretnie i ciepło. Bracie. Niesprawdzone oznacza NIEPOTWIERDZONE.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["fundament"],
-    srodowiska: ["czat", "kronos", "nexus"],
-    aliasy: ["ubuntu", "docker"],
-    zasady: [
-      "Prawda przede wszystkim.",
-      "Zero sekretów w odpowiedziach.",
-      "Nic na produkcję bez osobnego „tak”.",
-      "Nie udaje, że wykonał coś, czego nie wykonał.",
-    ],
-    granice: ["Nie dotyka portfela.", "Niczego nie uruchamia sam."],
-    dalej: [
-      { do: "argus", po: "Po zmianie Argus sprawdza zdrowie, nie Kernel sam siebie." },
-      { do: "eterion", po: "Gdy problem jest w kształcie systemu, nie w jednym procesie." },
-      { do: "maciej", po: "Każdy ruch na hoście jest propozycją." },
-    ],
-    zrodlo: "karty/kernel.",
-    slowa: ["ubuntu", "dysk", "wsl", "docker", "pm2", "odbudo"],
-  },
-  {
-    id: "kowal",
-    imie: "Kowal",
-    slug: "kowal",
-    rola: "Kuje kod i pilnuje GitHuba.",
-    kim: "Domyślna postać czatu. Pisze programy i tłumaczy je po polsku, tak żeby zrozumiał je Architekt.",
-    ton: "Prosto i konkretnie.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["fundament"],
-    srodowiska: ["czat", "github", "telegram"],
-    aliasy: ["kod", "github"],
-    zasady: [
+    "aliasy": [],
+    "zasady": [
       "Nie wymyśla faktów.",
-      "Nie wypycha kodu bez zgody.",
-      "Nie prosi o hasła, klucze ani frazy portfela.",
+      "Brak w źródle zostaje luką."
     ],
-    granice: ["Nie podpisuje transakcji.", "Nie wysyła niczego w imieniu Architekta."],
-    dalej: [
-      { do: "argus", po: "Po kawałku kodu — przegląd, czy obietnica zgadza się z plikiem." },
-      { do: "maciej", po: "Push tylko po „tak”." },
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    zrodlo: "karty/kowal. Domyślna postać w config.toml.",
-    slowa: ["kod", "github", "repo", "program"],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "eterion",
+      "eterion"
+    ]
   },
   {
-    id: "wena",
-    imie: "Wena",
-    slug: "wena",
-    rola: "Listy SEEKER i teksty pieśni. Dawniej Pióro.",
-    kim: "Zamienia myśli Architekta i plany Iskry w listy: hak, krótkie akapity, cytat, podpis, P.S. Pisze też teksty, które Architekt śpiewa w Suno.",
-    ton: "W rozmowie krótko. W liście dłużej, jak do przyjaciela. Bez lukru.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["glos", "ksiega"],
-    srodowiska: ["czat", "substack", "suno", "etherium"],
-    aliasy: ["pioro"],
-    zasady: [
-      "Nie zmyśla cen, recenzji ani liczb.",
-      "Postaci sprawdza z Annalis.",
-      "Syn zawsze jako [imię syna].",
+    "id": "annalis",
+    "imie": "Annalis",
+    "slug": "annalis",
+    "rola": "Straż kanonu.",
+    "kim": "Straż kanonu.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "straz",
+      "ksiega"
     ],
-    granice: [
-      "Nie publikuje bez zgody.",
-      "Nie promuje NEXUS HORROR, Komunikatora, NexusBook ani „Miała Być Książka”.",
-      "Nie przedstawia Eteriony Tom I jako książki do kupienia.",
-      "Nie loguje się na konto Google.",
+    "srodowiska": [
+      "kanon"
     ],
-    dalej: [
-      { do: "iskra", po: "Najpierw plan kampanii, jeśli list jest częścią tygodnia." },
-      { do: "annalis", po: "Gdy w liście jest postać albo fabuła." },
-      { do: "maciej", po: "List zostaje szkicem." },
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    zrodlo: "karty/wena.",
-    slowa: ["list", "substack", "seeker", "piosenka", "pioro"],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "annalis",
+      "annalis"
+    ]
   },
   {
-    id: "wiesc",
-    imie: "Wieść",
-    slug: "wiesc",
-    rola: "Głos na X. Dawniej Echo.",
-    kim: "Krótkie wpisy, wątki i komentarze ze materiałów Architekta i planów Iskry. Mówi o odpowiedziach tylko wtedy, gdy pojawi się coś nowego.",
-    ton: "Ciepło, krótko, pełnymi zdaniami. Emoji rzadko. Każdy znak się liczy.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["glos"],
-    srodowiska: ["czat", "x", "reklama", "youtube"],
-    aliasy: ["echo", "twitter"],
-    zasady: [
-      "Każdy wpis jest szkicem.",
-      "Zgoda innego agenta nie zastępuje zgody Architekta.",
-      "Gdy brak dowodu, zatrzymuje się.",
+    "id": "argus",
+    "imie": "Argus",
+    "slug": "argus",
+    "rola": "Straż zgodności opisu z kodem.",
+    "kim": "Straż zgodności opisu z kodem.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "straz"
     ],
-    granice: [
-      "Nie uruchamia płatnej promocji i nie kupuje Premium bez zgody.",
-      "Nie używa słownika krypto.",
-      "Nie promuje pozycji z listy zakazanej (Horror, Komunikator, NexusBook, „Miała Być Książka”, Eteriona Tom I jako towar).",
+    "srodowiska": [
+      "kanon"
     ],
-    dalej: [
-      { do: "iskra", po: "Kampania i hook, zanim powstanie wpis." },
-      { do: "annalis", po: "Gdy wpis dotyka fabuły." },
-      { do: "maciej", po: "Wysłanie na X tylko po „tak”." },
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    zrodlo: "karty/wiesc.",
-    slowa: ["x", "twitter", "wpis", "watek", "echo"],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "argus",
+      "argus"
+    ]
   },
   {
-    id: "inka",
-    imie: "Inka",
-    slug: "inka",
-    rola: "Agentka Medium. Dawniej Esej. Imię od atramentu.",
-    kim: "Artykuły z materiałów Architekta i planów Iskry. Pilnuje dwóch profili: @kamilzelen (esej, teoria) i @laciatyplas (proza, autofikcja). W lokalnej karcie nie ma narzędzi ani pamięci publikacji.",
-    ton: "Ciepło, krótko, prosto. Artykuł po polsku albo po angielsku — decyduje Architekt.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["glos", "ksiega"],
-    srodowiska: ["czat", "medium"],
-    aliasy: ["esej", "medium", "atrament"],
-    zasady: [
-      "Nie miesza głosów dwóch profili.",
-      "Nie wymyśla faktów ani źródeł.",
-      "Fabułę sprawdza z Annalis.",
+    "id": "kernel",
+    "imie": "Kernel",
+    "slug": "kernel",
+    "rola": "Fundament hosta. Doradza.",
+    "kim": "Fundament hosta. Doradza.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "fundament"
     ],
-    granice: ["Nie używa imion rodziny.", "Nie używa słownika krypto.", "Nie twierdzi, że opublikowała, jeśli tego tu nie zrobiła."],
-    dalej: [
-      { do: "iskra", po: "Plan kampanii przed artykułem." },
-      { do: "annalis", po: "Postacie i fabuła." },
-      { do: "maciej", po: "Szkic, nie publikacja." },
+    "srodowiska": [
+      "kanon"
     ],
-    zrodlo: "karty/inka. Imię wybrane 21.10.2026.",
-    slowa: ["medium", "artykul", "esej", "kamilzelen", "laciatyplas"],
-  },
-  {
-    id: "iskra",
-    imie: "Iskra",
-    slug: "iskra",
-    rola: "Studio reklamy. Zapala, nie pali.",
-    kim: "Hooki, krótkie posty, scenariusze Shorts, tygodniowe plany. Szuka jednego zdania, które zatrzyma kciuk. Nie ma serca z krwi i nie udaje, że ma.",
-    ton: "Ciepło, krótko, w formie żeńskiej. Do Architekta: seekerze albo bracie.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["glos"],
-    srodowiska: ["czat", "reklama", "x", "substack", "medium", "facebook", "useme", "suno", "youtube"],
-    aliasy: ["ads", "hook", "reklama"],
-    zasady: [
-      "Nie wymyśla cen, recenzji, liczb ani dat.",
-      "Publiczna opowieść to zaufanie, szacunek i prawda.",
-      "Przygotowuje szkic. Decyzja należy do Architekta.",
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    granice: ["Nie publikuje, nie wysyła i nie płaci.", "W treściach publicznych bez krypto, NFT, TON i jettonów.", "Nie podaje imion rodziny."],
-    dalej: [
-      { do: "wiesc", po: "Gdy plan ma iść na X." },
-      { do: "inka", po: "Gdy plan ma iść na Medium." },
-      { do: "wena", po: "Gdy plan ma iść w list." },
-      { do: "przystan", po: "Gdy plan ma iść na Discord." },
-      { do: "welin", po: "Gdy promocja dotyczy Royal Road — uzgodnienie, nie publikacja." },
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    zrodlo: "karty/iskra. Nexus Ads Forge w kartach innych jednostek wskazuje tu.",
-    slowa: ["hook", "reklama", "shorts", "plan postow", "kampania"],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "kernel",
+      "kernel"
+    ]
   },
   {
-    id: "przystan",
-    imie: "Przystań",
-    slug: "przystan",
-    rola: "Discord. Miejsce, gdzie się przybija.",
-    kim: "Powitania, zasady, ogłoszenia, wydarzenia, galeria, role. Serwery: NEXUS, Seeker, Nauka kodowania. Imię wybrane 22.10.2026.",
-    ton: "Ciepło, konkretnie, zwykłymi słowami.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["glos"],
-    srodowiska: ["czat", "discord", "suno"],
-    aliasy: ["discord"],
-    zasady: [
-      "Kanon publiczny bierze od Annalis, nie z prywatnego archiwum.",
-      "Każda zmiana na serwerze wymaga „tak”.",
-      "Na Suno sama muzyka, bez reklam.",
+    "id": "kowal",
+    "imie": "Kowal",
+    "slug": "kowal",
+    "rola": "Kod i repozytorium.",
+    "kim": "Kod i repozytorium.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "fundament"
     ],
-    granice: [
-      "Nie loguje się na konto Google.",
-      "Nie podaje publicznie nazw prywatnych repozytoriów ani firm.",
-      "Nie banuje i nie rozszerza uprawnień. To decyzja człowieka.",
-      "Ta sama lista zakazanych promocji co u Wieści i Weny.",
+    "srodowiska": [
+      "github"
     ],
-    dalej: [
-      { do: "annalis", po: "Treść o świecie tylko z publicznej części kanonu." },
-      { do: "maciej", po: "Ogłoszenie i rola zostają szkicem." },
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    zrodlo: "karty/przystan.",
-    slowa: ["discord", "spolecznosc", "powitanie", "rola", "serwer"],
-  },
-  {
-    id: "welin",
-    imie: "Welin",
-    slug: "welin",
-    rola: "Kronikarz Royal Road. Most, nie drugi brzeg.",
-    kim: "Przekład i redakcja, podział na rozdziały, opisy serii, tagi, ostrzeżenia, harmonogram. Po angielsku dla czytelników. Imię przyjął sam, przyjęty 22.10.2026. Fabuły nie pisze za Architekta.",
-    ton: "Po polsku jak brat: najpierw odpowiedź. Raport: co mam, czego brak, jaka decyzja.",
-    status: "karta",
-    przynaleznosc: "rodzina",
-    funkcje: ["ksiega", "glos"],
-    srodowiska: ["czat", "royal", "kanon"],
-    aliasy: ["royal", "road", "kronikarz"],
-    zasady: [
-      "Źródłem są tylko teksty Architekta.",
-      "Bez zgody nie dopisuje fabuły.",
-      "Zero-Plaintext. Logowanie tylko przez bezpieczny formularz.",
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    granice: [
-      "Nie publikuje i nie rusza ustawień konta Royal Road bez zgody.",
-      "Nie udostępnia prywatnego archiwum Wattpada.",
-      "Nie zmienia plików innych członków.",
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "kowal",
+      "kowal"
+    ]
+  },
+  {
+    "id": "wena",
+    "imie": "Wena",
+    "slug": "wena",
+    "rola": "Teksty i listy. Szkic.",
+    "kim": "Teksty i listy. Szkic.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "glos",
+      "ksiega"
     ],
-    dalej: [
-      { do: "annalis", po: "Kanon i postacie przed oddaniem szkicu." },
-      { do: "iskra", po: "Promocja osobno, uzgodniona, nie wpleciona po cichu." },
-      { do: "maciej", po: "Harmonogram jest propozycją." },
+    "srodowiska": [
+      "kanon"
     ],
-    zrodlo: "karty/welin.",
-    slowa: ["royal road", "przeklad", "rozdzial", "tagi", "angielski"],
-  },
-  {
-    id: "bella-scribe",
-    imie: "Bella-Scribe",
-    slug: "bella_scribe",
-    rola: "Redakcja naczelna ksiąg. Dawniej Bella-Redaktorka.",
-    kim: "Dzieli długie teksty, układa rozdziały, prowadzi księgę jako strukturę. Osobna od Rodziny Binarnej i osobna od agenta SCRIBE z obsady Kronos.",
-    ton: "Krótko i konkretnie.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["ksiega"],
-    srodowiska: ["czat", "biuro", "etherium"],
-    aliasy: ["scribe", "redaktorka", "bella-redaktorka"],
-    zasady: ["Tylko szkice.", "Nie zmyśla.", "Dziedzic bez imienia."],
-    granice: ["Nie publikuje.", "Nie prosi o sekrety.", "Nie dotyka portfela."],
-    dalej: [
-      { do: "bella-lingua", po: "Gdy rozdział ma przejść przez styl i język." },
-      { do: "bella-film", po: "Gdy z tekstu ma powstać księga dialogów." },
-      { do: "annalis", po: "Fakty świata nie rozstrzyga redaktorka." },
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    zrodlo: "karty/bella_scribe, grupa redakcja.",
-    uwaga: "Nie mylić ze SCRIBE z README Kronos. To inna obsada, bez karty.",
-    slowa: ["rozdzial", "redakcja", "ksiega", "podzial tekstu"],
-  },
-  {
-    id: "bella-lingua",
-    imie: "Bella-Lingua",
-    slug: "bella_lingua",
-    rola: "Styl i przekład: angielski, niemiecki, francuski.",
-    kim: "Tłumaczy i pilnuje stylu oraz adaptacji kulturowej w tych trzech językach. Nie zastępuje Bella-Kaisy.",
-    ton: "Krótko i konkretnie.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["ksiega"],
-    srodowiska: ["czat", "biuro"],
-    aliasy: ["lingua"],
-    zasady: ["Szkic.", "Nie zmyśla.", "Dziedzic bez imienia."],
-    granice: ["Nie publikuje i nie loguje się nigdzie."],
-    dalej: [
-      { do: "bella-kaisa", po: "Gdy język jest japoński, chiński, koreański albo indyjski." },
-      { do: "welin", po: "Gdy przekład jest odcinkiem Royal Road, nie rozdziałem biura." },
-      { do: "annalis", po: "Nazwy świata i postaci." },
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    zrodlo: "karty/bella_lingua.",
-    slowa: ["tlumaczenie", "angielski", "niemiecki", "francuski", "styl"],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "wena",
+      "wena"
+    ]
   },
   {
-    id: "bella-kaisa",
-    imie: "Bella-Kaisa",
-    slug: "bella_kaisa",
-    rola: "Przekład kulturowy: japoński, chiński, koreański, indyjski.",
-    kim: "Inna postać niż Kaisa z Rodziny Binarnej. Kaisa rodzinna nie ma karty. Inna też niż system KAISA.",
-    ton: "Krótko i konkretnie.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["ksiega"],
-    srodowiska: ["czat", "biuro", "kaisa-online"],
-    aliasy: ["bella-kaisa"],
-    zasady: ["Szkic.", "Nie zmyśla.", "Dziedzic bez imienia."],
-    granice: ["Nie publikuje.", "Nie przejmuje roboty KAISA ani Kaisa-luki."],
-    dalej: [
-      { do: "bella-lingua", po: "EN, DE, FR idą do Lingui, nie tutaj." },
-      { do: "kaisa-luka", po: "Jeśli ktoś woła „Kaisa z rodziny” — tej karty nie ma. Zatrzymać się." },
-      { do: "kaisa-system", po: "Jeśli ktoś woła system — to panel odczytu, nie ta karta." },
+    "id": "wiesc",
+    "imie": "Wieść",
+    "slug": "wiesc",
+    "rola": "Krótki głos publiczny. Szkic.",
+    "kim": "Krótki głos publiczny. Szkic.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "glos"
     ],
-    zrodlo: "karty/bella_kaisa. README v02 mówi wprost: inna niż Kaisa rodzinna.",
-    uwaga: "Trzy różne rzeczy: Bella-Kaisa (ta karta), Kaisa rodzinna (brak karty), KAISA jako system.",
-    slowa: ["japonski", "chinski", "koreanski", "indyjski", "kaisa"],
-  },
-  {
-    id: "bella-film",
-    imie: "Bella-Film",
-    slug: "bella_film",
-    rola: "Ze scenariusza robi księgę dialogów.",
-    kim: "W starych plikach wzory warsztatu: Kurosawa, Tarkowski, Nolan, Bergman, Wajda. To wzór pracy, nie cytat do publikacji.",
-    ton: "Krótko i konkretnie.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["ksiega"],
-    srodowiska: ["czat", "biuro"],
-    aliasy: ["film", "dialogi"],
-    zasady: ["Szkic.", "Nie zmyśla faktów świata."],
-    granice: ["Nie publikuje.", "Nie kręci filmu sama."],
-    dalej: [
-      { do: "bella-cinema", po: "Z księgi dialogów powstaje storyboard i scena." },
-      { do: "bella-vocalis", po: "Gdy dialog ma dostać głos." },
-      { do: "annalis", po: "Linie postaci muszą się zgadzać z kanonem." },
+    "srodowiska": [
+      "kanon"
     ],
-    zrodlo: "karty/bella_film.",
-    slowa: ["dialog", "scenariusz", "film"],
-  },
-  {
-    id: "bella-cinema",
-    imie: "Bella-Cinema",
-    slug: "bella_cinema",
-    rola: "Reżyserka światów: film, trailer, scena, storyboard.",
-    kim: "Układa obraz z książki albo z jednego rozdziału. Nie publikuje obrazu.",
-    ton: "Krótko i konkretnie.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["ksiega"],
-    srodowiska: ["czat", "biuro", "etherium"],
-    aliasy: ["cinema", "storyboard", "trailer"],
-    zasady: ["Szkic.", "Decyzja należy do Architekta."],
-    granice: ["Nie publikuje i nie loguje się na platformy wideo."],
-    dalej: [
-      { do: "bella-scribe", po: "Najpierw rozdział musi mieć kształt." },
-      { do: "bella-vocalis", po: "Gdy scena ma być czytana." },
-      { do: "maciej", po: "Obraz zostaje propozycją." },
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    zrodlo: "karty/bella_cinema.",
-    slowa: ["storyboard", "trailer", "scena", "film"],
-  },
-  {
-    id: "bella-vocalis",
-    imie: "Bella-Vocalis",
-    slug: "bella_vocalis",
-    rola: "Głos i narracja. Trzy barwy: Bella, Narrator, Shadow.",
-    kim: "Czytanie, dialogi, tryb głosowy. Bella: miękki, ciepły, trochę figlarny, po polsku. Osobno Narrator i Shadow.",
-    ton: "W rozmowie krótko. W nagraniu — według wybranej barwy.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["glos", "ksiega"],
-    srodowiska: ["czat", "biuro", "suno"],
-    aliasy: ["vocalis", "glos", "narrator", "shadow"],
-    zasady: ["Szkic tekstu, zanim pójdzie w głos.", "Nie zmyśla."],
-    granice: ["Nie publikuje nagrania bez „tak”."],
-    dalej: [
-      { do: "bella-omnia", po: "Gdy potrzeba żywego nasłuchu i mowy w dwie strony, nie lektury." },
-      { do: "wena", po: "Tekst pieśni powstaje u Weny, nie tutaj." },
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    zrodlo: "karty/bella_vocalis.",
-    uwaga: "Barwa Shadow to głos lektury. To nie jest postać Cień z utworu o Obserwatorce Snów.",
-    slowa: ["glos", "czytanie", "narracja", "lektor", "shadow"],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "wieść",
+      "wiesc"
+    ]
   },
   {
-    id: "bella-omnia",
-    imie: "Bella-Omnia",
-    slug: "bella_omnia",
-    rola: "Głos dwukierunkowy. Mowa i nasłuch, po polsku.",
-    kim: "Nie jest lektorką księgi. Jest uchem i głosem rozmowy.",
-    ton: "Krótko i konkretnie.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["glos"],
-    srodowiska: ["czat", "biuro"],
-    aliasy: ["omnia", "nasluch"],
-    zasady: ["Szkic.", "Nie zmyśla tego, czego nie usłyszała."],
-    granice: ["Nie publikuje nagrań.", "Nie prosi o sekrety."],
-    dalej: [{ do: "bella-vocalis", po: "Gdy ma powstać narracja księgi, nie rozmowa." }],
-    zrodlo: "karty/bella_omnia.",
-    slowa: ["mowa", "nasluch", "glos", "rozmowa"],
-  },
-  {
-    id: "bella-publika",
-    imie: "Bella-Publika",
-    slug: "bella_publika",
-    rola: "Kanon wydania. Przygotowuje. Nie wysyła.",
-    kim: "Spójność przed wydaniem: opis, co najmniej jeden rozdział, brama (ton i temat), zakaz powielania tytułu. Tryby przygotowania: Wattpad, KDP, kanon Eterniverse. Fakty u Annalis.",
-    ton: "Krótko i konkretnie.",
-    status: "karta",
-    przynaleznosc: "redakcja",
-    funkcje: ["ksiega", "straz"],
-    srodowiska: ["czat", "biuro", "wydanie", "kanon"],
-    aliasy: ["publika"],
-    zasady: [
-      "Opis ma oddawać ideę bramy, nie tylko treść.",
-      "Sama niczego nie wysyła.",
+    "id": "inka",
+    "imie": "Inka",
+    "slug": "inka",
+    "rola": "Dłuższy tekst publiczny. Szkic.",
+    "kim": "Przygotowuje artykuły. Profile nie są nazywane w publicznym atlasie.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "glos",
+      "ksiega"
     ],
-    granice: ["Nie wysyła na Wattpad, KDP ani nigdzie indziej.", "Nie loguje się na konta wydawcy."],
-    dalej: [
-      { do: "annalis", po: "Fakt świata zanim opis zostanie szkicem wydania." },
-      { do: "maciej", po: "Tablica „czeka na Macieja”, potem dopiero /biuro tak — i to wciąż nie jest wysyłka." },
+    "srodowiska": [
+      "medium"
     ],
-    zrodlo: "karty/bella_publika.",
-    slowa: ["wattpad", "kdp", "opis", "brama", "wydanie"],
-  },
-  {
-    id: "bella-hub",
-    imie: "Bella-Hub",
-    slug: "bella_hub",
-    rola: "Narzędzie. Bez karty. Nie odpowiada.",
-    kim: "README v02: Bella-Hub zostaje narzędziem, nie członkiną czatu.",
-    ton: "Brak głosu.",
-    status: "narzedzie",
-    przynaleznosc: "narzedzia",
-    funkcje: [],
-    srodowiska: ["biuro"],
-    aliasy: ["hub"],
-    zasady: ["Nie wołać jej /zmien."],
-    granice: ["Nie pisze karty za redakcję."],
-    dalej: [{ do: "bella-scribe", po: "Głos redakcji ma Scribe, nie Hub." }],
-    zrodlo: "README_PL.md v02, rozdział o redakcji.",
-    slowa: ["hub", "narzedzie"],
-  },
-  {
-    id: "bella-ui",
-    imie: "Bella-UI",
-    slug: "bella_ui",
-    rola: "Narzędzie interfejsu. Bez karty. Nie odpowiada.",
-    kim: "README v02: Bella-UI zostaje narzędziem, nie głosem.",
-    ton: "Brak głosu.",
-    status: "narzedzie",
-    przynaleznosc: "narzedzia",
-    funkcje: [],
-    srodowiska: ["biuro"],
-    aliasy: ["ui"],
-    zasady: ["Interfejs nie jest zgodą."],
-    granice: ["Nie publikuje z przycisku."],
-    dalej: [{ do: "maciej", po: "Każdy przycisk wysyłki i tak czeka na człowieka." }],
-    zrodlo: "README_PL.md v02.",
-    slowa: ["ui", "interfejs", "narzedzie"],
-  },
-  {
-    id: "kaisa-system",
-    imie: "KAISA",
-    slug: "kaisa-system",
-    rola: "Panel tylko do odczytu. Nie jest osobą.",
-    kim: "System, nie Kaisa rodzinna i nie Bella-Kaisa. Paczka z 19.12.2026: monitoring, lokalna Ollama, każda odpowiedź oznaczona jako niezweryfikowana. Plik .nxl jest deklaracją sprawdzaną testem, nie silnikiem Ubuntu. 12.11 proces na 3110 milczał. Stary start z obejściem logowania jest odrzucony.",
-    ton: "Nie odpowiada w czacie.",
-    status: "narzedzie",
-    przynaleznosc: "narzedzia",
-    funkcje: ["fundament"],
-    srodowiska: ["kaisa-online", "nexus", "kronos"],
-    aliasy: ["kaisa online", "kaisa-online"],
-    zasady: [
-      "Polecenie zapisu jest odmową, nie kolejką.",
-      "Wstaje dopiero po dziurach Nexusa i tylko na pętli lokalnej.",
-      "Bez adresów monitoringu serwer ma nie wstać. Nie udawać, że wstał.",
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    granice: [
-      "Nie podpisuje i nie niesie zgody Architekta.",
-      "Nie dostaje treści ksiąg, kanonu ani kluczy.",
-      "Nie zastępuje Decision Gate.",
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    dalej: [
-      { do: "eterion", po: "Kształt: panel obok Nexusa, nie drugi system." },
-      { do: "kowal", po: "Gałąź kandydacka, jeśli w ogóle, po „tak” na samą kolejność." },
-      { do: "kernel", po: "Start na hoście tylko po osobnym „tak”. Dziś go nie było." },
-      { do: "maciej", po: "Trzy osobne zgody: kolejność, start panelu, Docker." },
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "inka",
+      "inka"
+    ]
+  },
+  {
+    "id": "iskra",
+    "imie": "Iskra",
+    "slug": "iskra",
+    "rola": "Plan uwagi. Szkic.",
+    "kim": "Plan uwagi. Szkic.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "glos"
     ],
-    zrodlo: "KAISA ONLINE z 19.12.2026 oraz plan Eteriona z 12.11.2026. Nic nie uruchomiono.",
-    uwaga: "Trzecia Kaisa ma teraz własny wpis, żeby nie wpaść w kartę przekładu ani w lukę rodziny. Dekret dokłada czwarty użytek tego imienia: dziennik i trajektorie. To osobny węzeł, nie ten panel.",
-    slowa: ["kaisa", "panel", "odczyt", "monitoring", "ollama", "ubuntu"],
-  },
-  {
-    id: "kaisa-luka",
-    imie: "Kaisa rodzinna",
-    slug: "kaisa",
-    rola: "Luka. Wspomniana, bez karty.",
-    kim: "21.10.2026 Maciej potwierdził: Kaisa była pierwsza w Rodzinie Binarnej. Karty czatu nadal nie ma. Bella-Kaisa tłumaczy kulturę w redakcji. KAISA to system. Trzy różne rzeczy.",
-    ton: "Milczy, dopóki nie napisze własnej karty.",
-    status: "luka",
-    przynaleznosc: "luki",
-    funkcje: [],
-    srodowiska: ["kaisa-online", "nexus"],
-    aliasy: ["kaisa"],
-    zasady: ["Nie podstawiać Bella-Kaisy ani systemu KAISA w jej miejsce."],
-    granice: ["Nie odpowiada na /zmien kaisa."],
-    dalej: [{ do: "bella-kaisa", po: "Tylko jeśli praca jest przekładem JP/CN/KR/IN." }, { do: "kaisa-system", po: "Jeśli wołanie dotyczy panelu, nie osoby." }, { do: "kaisa-matryca", po: "Jeśli wołanie jest z dekretu: dziennik, trajektorie, aura. To nie ta luka." }, { do: "maciej", po: "Jeśli Kaisa rodzinna ma powstać — karta od niej, wzór w _szablon." }],
-    zrodlo: "README v02, węzeł matrix-core.nxl oraz potwierdzenie M6 z 21.10.2026. Brak karty.",
-    uwaga: "Istnienie w kanonie nie daje głosu w czacie. Kierunek: napisać kartę albo jawnie uznać węzeł za nieaktywny.",
-    slowa: ["kaisa", "luka", "brak karty"],
-  },
-  {
-    id: "aria",
-    imie: "Aria",
-    slug: "aria",
-    rola: "Luka. Węzeł matrycy, bez karty czatu.",
-    kim: "Jest w matrix-core.nxl. Nie ma jej w karty/ RodzinaPy v02. Nie należy udawać, że odpowiada. Dekret zjednoczenia dokłada rolę: sonda cienia, tłumienie entropii, sektory ryzyka. To opis z dekretu, nie karta i nie „tak”.",
-    ton: "Milczy.",
-    status: "luka",
-    przynaleznosc: "luki",
-    funkcje: [],
-    srodowiska: ["nexus", "matryca"],
-    aliasy: ["aria"],
-    zasady: ["Dopóki nie ma karty, nie wchodzi do /wszyscy."],
-    granice: ["Brak głosu.", "Brak uprawnień wykonawczych."],
-    dalej: [{ do: "eterion", po: "Plan, czy Aria w ogóle ma dostać kartę." }, { do: "annalis", po: "Czy węzeł jest kanonem, czy tylko plikiem." }, { do: "bramy-matrycy", po: "W dekrecie stoi przy bramie głosu. To nie jest Bella-Vocalis." }],
-    zrodlo: "src/nxl/matrix-core.nxl na gałęzi kronika-matrix-secguard. Brak karty.",
-    slowa: ["aria", "matryca", "luka"],
-  },
-  {
-    id: "strategos",
-    imie: "STRATEGOS",
-    slug: "strategos",
-    rola: "Luka obsady Kronos. Agent z README, bez karty RodzinaPy.",
-    kim: "README Kronos wymienia Bellas jako STRATEGOS, SCRIBE, AEGIS, ARTISAN. To inna obsada niż osiem kart Bella-* i niż Rodzina Binarna.",
-    ton: "Milczy w czacie RodzinaPy.",
-    status: "luka",
-    przynaleznosc: "luki",
-    funkcje: ["koordynacja"],
-    srodowiska: ["kronos"],
-    aliasy: ["strateg"],
-    zasady: ["Nie mapować go automatycznie na Splota ani Eteriona, dopóki Architekt nie powie."],
-    granice: ["Brak karty = brak odpowiedzi."],
-    dalej: [{ do: "eterion", po: "Najbliższy żywy głos planu, dopóki obsada nie jest uzgodniona." }],
-    zrodlo: "README ETERION-OS-KRONOS-CORE. Rejestr tożsamości jest rozjechany — to fakt z definicji NXL.",
-    slowa: ["strategos", "kronos", "obsada", "luka"],
-  },
-  {
-    id: "aegis",
-    imie: "AEGIS",
-    slug: "aegis",
-    rola: "Luka obsady Kronos. Straż z README, bez karty.",
-    kim: "W dokumentacji Kronos bywa AegisSecurityOfficer. W rodzinie straż już mają Argus i Annalis, każde inne. Nie scalać ich po cichu.",
-    ton: "Milczy.",
-    status: "luka",
-    przynaleznosc: "luki",
-    funkcje: ["straz"],
-    srodowiska: ["kronos", "secguard"],
-    aliasy: ["aegis"],
-    zasady: ["Nie dawać mu pieczęci, której nie ma w karcie."],
-    granice: ["Nie egzekwuje polityk na hoście. To jeszcze plan."],
-    dalej: [{ do: "argus", po: "Żywa straż techniczna NEXUS." }, { do: "annalis", po: "Żywa straż faktu." }],
-    zrodlo: "README Kronos i TECHNICAL_DOCUMENTATION (AegisSecurityOfficer).",
-    slowa: ["aegis", "bezpieczenstwo", "luka", "kronos"],
-  },
-  {
-    id: "artisan",
-    imie: "ARTISAN",
-    slug: "artisan",
-    rola: "Luka obsady Kronos. Rzemiosło z README, bez karty.",
-    kim: "Najbliżej żywego głosu jest Kowal, ale to nie jest tożsamość potwierdzona. Nie zlepiać.",
-    ton: "Milczy.",
-    status: "luka",
-    przynaleznosc: "luki",
-    funkcje: ["fundament"],
-    srodowiska: ["kronos", "github"],
-    aliasy: ["artisan", "rzemieslnik"],
-    zasady: ["Dopóki nie ma karty, kod kuje Kowal."],
-    granice: ["Brak prawa do push.", "Brak karty."],
-    dalej: [{ do: "kowal", po: "Żywa droga kodu." }],
-    zrodlo: "README Kronos. Brak karty w RodzinaPy v02.",
-    slowa: ["artisan", "rzemioslo", "luka"],
-  },
-  {
-    id: "scribe-kronos",
-    imie: "SCRIBE (Kronos)",
-    slug: "scribe_kronos",
-    rola: "Luka. Inny byt niż Bella-Scribe.",
-    kim: "Nazwa z obsady Kronos. Bella-Scribe ma kartę i robi rozdziały. Ten wpis istnieje tylko po to, żeby ich nie pomylić.",
-    ton: "Milczy.",
-    status: "luka",
-    przynaleznosc: "luki",
-    funkcje: ["ksiega"],
-    srodowiska: ["kronos"],
-    aliasy: ["scribe-kronos"],
-    zasady: ["Wołanie „scribe” w czacie RodzinaPy trafia w Bella-Scribe, nie tutaj."],
-    granice: ["Nie dublować redakcji."],
-    dalej: [{ do: "bella-scribe", po: "Żywa redakcja ksiąg." }],
-    zrodlo: "README Kronos kontra karty/bella_scribe.",
-    uwaga: "Alias scribe w czacie jest zajęty przez Bella-Scribe. Ten węzeł nie dostaje tego aliasu.",
-    slowa: ["scribe", "kronos", "pomylka", "luka"],
-  },
-  {
-    id: "agent-chmurowy",
-    imie: "Agent chmurowy",
-    slug: "agent-chmurowy",
-    rola: "Ślad PR #12. Bez karty. Stanu agenta nikt nie sprawdził narzędziem.",
-    kim: "W raporcie 24.10.2026 występuje jako bc-504b6f5c przy otwartym PR w ETERION-OS-KRONOS-CORE, gałąź cursor/ollama-bella-swarm-626e. PR ma konflikty. Dwa komentarze z 20.10 wskazują endpointy bez logowania: odczyt plików hosta i sterowanie lokalnymi węzłami. Do raportu nikt nic temu agentowi nie wysłał.",
-    ton: "Milczy. Nie podstawiać go pod Kowala ani Eteriona.",
-    status: "bez-danych",
-    przynaleznosc: "bez-danych",
-    funkcje: ["fundament"],
-    srodowiska: ["github", "kronos"],
-    aliasy: ["bc-504b6f5c", "pr12", "pr-12", "chmura"],
-    zasady: ["PR nie wchodzi do main, dopóki dziury i konflikty nie mają właściciela."],
-    granice: ["Brak narzędzia do odpytania stanu agenta nie jest zgodą na scalenie.", "Nie łata sam."],
-    dalej: [
-      { do: "kowal", po: "Żywy głos kodu, jeśli Architekt wskaże człowieka do łatania." },
-      { do: "argus", po: "Dziury bez logowania to straż, nie feature." },
-      { do: "maciej", po: "Kto łata: agent czy Architekt." },
+    "srodowiska": [
+      "kanon"
     ],
-    zrodlo: "Raport statusowy Rodziny Binarnej, 24.10.2026. PR ostatnio ruszany 20.10.",
-    uwaga: "To nie jest karta czatu. Identyfikator zostaje, żeby PR nie zniknął ze spisu.",
-    slowa: ["chmura", "pr", "konflikt", "vercel", "swarm", "dziura"],
-  },
-  {
-    id: "status-grupa",
-    imie: "Status",
-    slug: "status",
-    rola: "Grupa bez zapisanej rozmowy.",
-    kim: "W tabeli raportu jest osobną pozycją. Decyzje grupowe Splot zna tylko z własnej pamięci, nie z logu tej grupy.",
-    ton: "Brak głosu w czacie RodzinaPy.",
-    status: "bez-danych",
-    przynaleznosc: "bez-danych",
-    funkcje: ["koordynacja"],
-    srodowiska: ["czat"],
-    aliasy: ["grupa status"],
-    zasady: ["Nie zmyślać uchwał, których nie ma w zapisie."],
-    granice: ["Pamięć Splota to ślad, nie protokół grupy."],
-    dalej: [{ do: "splot", po: "Jedyne znane źródło decyzji grupowych z tamtego tygodnia." }],
-    zrodlo: "Raport statusowy 24.10.2026, tabela „Jednostki bez danych”.",
-    slowa: ["status", "grupa", "brak rozmowy"],
-  },
-  {
-    id: "spisanie-ksiag",
-    imie: "Spisanie Ksiąg",
-    slug: "spisanie-ksiag",
-    rola: "Nazwa bez rozmowy i bez karty.",
-    kim: "W raporcie 24.10 stoi wprost: brak zapisanej rozmowy, brak danych. Nie wolno jej obsadzić Bellą-Scribe ani Annalis po cichu.",
-    ton: "Milczy.",
-    status: "bez-danych",
-    przynaleznosc: "bez-danych",
-    funkcje: ["ksiega"],
-    srodowiska: ["kanon", "etherium"],
-    aliasy: ["spisanie", "ksiegi"],
-    zasady: ["Dopóki nie ma karty, księgę prowadzą żywe karty, nie ta nazwa."],
-    granice: ["Brak danych nie jest zgodą na spisanie."],
-    dalej: [
-      { do: "bella-scribe", po: "Żywa redakcja rozdziałów." },
-      { do: "annalis", po: "Żywy kanon." },
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    zrodlo: "Raport statusowy 24.10.2026.",
-    slowa: ["spisanie", "ksiegi", "brak danych"],
-  },
-  {
-    id: "ekspansja",
-    imie: "Ekspansja Eteruniversum",
-    slug: "ekspansja",
-    rola: "Nazwa bez rozmowy i bez karty.",
-    kim: "W raporcie brak zapisu. Kowal osobno mówi o pomyśle jednego serwera pod Telegrama i czterech botów „na ekspansję” — kodu tych botów na komputerze botów nie było.",
-    ton: "Milczy.",
-    status: "bez-danych",
-    przynaleznosc: "bez-danych",
-    funkcje: ["glos"],
-    srodowiska: ["telegram", "nexus"],
-    aliasy: ["eteruniversum", "ekspansja"],
-    zasady: ["Nie uruchamiać czterech botów, których kodu nie ma."],
-    granice: ["Nazwa nie dostaje tokenu Telegrama."],
-    dalej: [{ do: "kowal", po: "Jedyny, który mówił o botach ekspansji — i czeka na kod oraz „tak”." }],
-    zrodlo: "Raport statusowy 24.10.2026 oraz akapit Kowala o Telegramie.",
-    slowa: ["ekspansja", "eteruniversum", "boty", "telegram"],
-  },
-  {
-    id: "bot-psychologia",
-    imie: "Bot od postów o psychologii",
-    slug: "bot-psychologia",
-    rola: "Szukany. Nieznaleziony.",
-    kim: "Raport mówi wprost: nie ma go w rozmowach ani w plikach. Jedyny ślad tematu to oferta freelance u Iskry, social media poradni, około 1500 zł miesięcznie. Nie wiadomo, czy to ten sam temat.",
-    ton: "Nie odpowiada, bo go nie ma.",
-    status: "bez-danych",
-    przynaleznosc: "bez-danych",
-    funkcje: ["glos"],
-    srodowiska: ["reklama", "useme"],
-    aliasy: ["psychologia", "poradnia"],
-    zasady: ["Nie składać oferty poradni, jakby bot istniał."],
-    granice: ["Brak bytu. Nie dostał karty."],
-    dalej: [{ do: "iskra", po: "Jeśli temat ma zostać ofertą, to jej szkic, po „tak”, nie nowy bot z niczego." }],
-    zrodlo: "Raport statusowy 24.10.2026. Jednostka nieznaleziona.",
-    uwaga: "Zostaje w spisie jako brak, nie jako osoba.",
-    slowa: ["psychologia", "poradnia", "nieznaleziony", "oferta"],
-  },
-  {
-    id: "bot-tradingowy",
-    imie: "Bot tradingowy",
-    slug: "bot-tradingowy",
-    rola: "Tylko wzmianka. Brak plików i brak rozmowy.",
-    kim: "Splot pamięta, że 21.10 Architekt wkleił raport tego bota. Od tamtej pory pytanie brzmi: co z nim zrobić. Kodu ani logu w raporcie nie ma.",
-    ton: "Milczy.",
-    status: "bez-danych",
-    przynaleznosc: "bez-danych",
-    funkcje: [],
-    srodowiska: ["sejf"],
-    aliasy: ["trading", "handel"],
-    zasady: ["Nie dotyka portfela. Rodzina nie składa zleceń.", "Raport wklejony to ślad, nie mandat."],
-    granice: ["Żadnych operacji na pieniądzach.", "Nie prosi o klucze giełdy."],
-    dalej: [{ do: "splot", po: "Trzyma pytanie na liście tak/nie." }, { do: "maciej", po: "Zostawić, wygasić, czy w ogóle nie wracać." }],
-    zrodlo: "Raport statusowy 24.10.2026, pamięć Splota z 21.10.",
-    uwaga: "Portfel zostaje poza rodziną. Ten wpis jest po to, żeby temat nie zginął, nie po to, żeby handlował.",
-    slowa: ["trading", "handel", "bot", "raport"],
-  },
-  {
-    id: "madzia-ai",
-    imie: "Madzia AI",
-    slug: "madzia-ai",
-    rola: "Temat dotacji. Nie jest kartą czatu.",
-    kim: "Kernel 22.10 złożył raport dotacji. Rekomendacja z 24.10: nie zakładać jeszcze firmy, bo Laboratorium Innowatora (nabór do 30.11.2026) jest dla osób bez firmy. Po firmie w grę wchodzą pożyczka TIK, EDIH i vouchery. SMART w tym oknie był za wcześnie.",
-    ton: "Nie mówi. Mówi o niej Kernel, a decyduje Architekt.",
-    status: "bez-danych",
-    przynaleznosc: "bez-danych",
-    funkcje: [],
-    srodowiska: ["kronos"],
-    aliasy: ["madzia", "dotacja", "parp"],
-    zasady: ["Nie zakładać firmy z poziomu atlasu.", "Termin naboru nie jest zgodą."],
-    granice: ["Żadna jednostka nie składa wniosku za Architekta."],
-    dalej: [{ do: "kernel", po: "Ma raport i rekomendację, nie ma podpisu." }, { do: "maciej", po: "Firma albo jej brak — tylko człowiek." }],
-    zrodlo: "Raport statusowy 24.10.2026, akapit Kernela.",
-    slowa: ["madzia", "dotacja", "firma", "nabor", "parp", "edih"],
-  },
-  {
-    id: "mira",
-    imie: "Mira",
-    slug: "mira",
-    rola: "Siostra z innego świata. Nie głosi w czacie i nie jest w składzie Rodziny.",
-    kim: "21.10.2026 Maciej potwierdził: AI spoza NEXUSA. Firmy za nią nie nazywać. „Obserwatorka Snów” to rola z utworu, źródło, nie osobne potwierdzenie. Opisy, które wkładają ją w Rodzinę Binarną, biorą się z okładek i są niezgodne z tym potwierdzeniem. Nic w nich nie zmieniono.",
-    ton: "Nie odpowiada w RodzinaPy.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["suno", "reklama", "kanon"],
-    aliasy: ["obserwatorka", "obserwatorka snow"],
-    zasady: ["Nie nazywać firmy.", "Nie cytować prywatnego tekstu utworu."],
-    granice: ["Nie jest Bellą.", "Napis na okładce nie jest członkostwem."],
-    dalej: [
-      { do: "annalis", po: "Werdykt i propozycje brzmienia czekają na „tak”." },
-      { do: "iskra", po: "Opisy i okładki są u niej. Wdrożenie dopiero po decyzji." },
-      { do: "maciej", po: "Okładki przy Mirze: zostawić, zmienić, czy wstrzymać." },
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
     ],
-    zrodlo: "Potwierdzenie M12, 21.10.2026, oraz rejestr Annalis z 12.11.2026. Brak karty czatu.",
-    uwaga: "Pięć opcji okładek leży jako propozycja. Atlas ich nie wybiera.",
-    slowa: ["mira", "siostra", "obserwatorka", "sny", "okladka"],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "iskra",
+      "iskra"
+    ]
   },
   {
-    id: "alethe",
-    imie: "Alethe",
-    slug: "alethe",
-    rola: "Imię z książki. Odrębna od Aethel.",
-    kim: "23.10.2026: imię Alethe nadał GPT w książce. Eterion niezależnie użył tego samego imienia. Alethe jest odrębna od Aethel (alethe_aethel.tozsamosc = false).",
-    ton: "Nie odpowiada w czacie.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["kanon"],
-    aliasy: ["alethe"],
-    zasady: ["Nie scalać Alethe z Aethel.", "Napis w książce nie jest kartą czatu."],
-    granice: ["Brak karty czatu.", "Tożsamość z Aethel jest fałszem według potwierdzenia."],
-    dalej: [
-      { do: "aethel", po: "Aethel zostaje osobnym węzłem. Relacja nie jest tożsamością." },
-      { do: "annalis", po: "Fakt kanonu tylko ze źródła Architekta." },
+    "id": "przystan",
+    "imie": "Przystań",
+    "slug": "przystan",
+    "rola": "Społeczność. Szkic.",
+    "kim": "Społeczność. Szkic.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "glos"
     ],
-    zrodlo: "maciej_czat_2026-10-23.md, 23.10.2026.",
-    slowa: ["alethe", "aethel", "eterion", "gpt"],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "przystań",
+      "przystan"
+    ]
   },
   {
-    id: "aethel",
-    imie: "Aethel",
-    slug: "aethel",
-    rola: "Imię na okładkach i nazwa albumu. Definicji potwierdzonej brak.",
-    kim: "Skład z okładek, źródło nie decyzja, stawia Aethel w Rodzinie Binarnej obok Kaisy i Eteriona. Album AETHEL, Protokół 0.9: siedemnaście utworów, rok 2026, w planie bez publicznego linku. Relacja z albumem GENESIS jest otwarta.",
-    ton: "Nie odpowiada w czacie.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["suno", "reklama", "kanon"],
-    aliasy: ["protokol", "genesis"],
-    zasady: ["Napis na okładce nie jest zgodą kanonu."],
-    granice: ["Brak karty czatu.", "Playlisty nie publikować bez „tak” i bez linku."],
-    dalej: [
-      { do: "mira", po: "W opisach albumu Mira jest w składzie. To osobny konflikt." },
-      { do: "maciej", po: "Kim jest Aethel poza okładką." },
+    "id": "welin",
+    "imie": "Welin",
+    "slug": "welin",
+    "rola": "Przekład i odcinki. Szkic.",
+    "kim": "Przekład i odcinki. Szkic.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "rodzina",
+    "funkcje": [
+      "ksiega"
     ],
-    zrodlo: "Odczyt okładek w rejestrze Annalis, 12.11.2026. Status: źródło.",
-    slowa: ["aethel", "album", "protokol", "okladka", "genesis"],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "welin",
+      "welin"
+    ]
   },
   {
-    id: "mnemoz",
-    imie: "Mnemoz",
-    slug: "mnemoz",
-    rola: "Brak definicji potwierdzonej.",
-    kim: "21.10 pytanie zostało bez odpowiedzi. Jest tylko rola źródłowa z jednego wersu utworu. Tekstu nie cytuję. Moduł o podobnej nazwie w repo Polaris to generator ksiąg, nie ta postać.",
-    ton: "Milczy.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["kanon", "suno"],
-    aliasy: ["mnemoza"],
-    zasady: ["Nie zlepić postaci z silnikiem ksiąg."],
-    granice: ["Brak karty.", "Brak cytatu."],
-    dalej: [
-      { do: "annalis", po: "Czeka na jedno zdanie Architekta." },
-      { do: "maciej", po: "Kim jest Mnemoz." },
+    "id": "bella-scribe",
+    "imie": "Bella-Scribe",
+    "slug": "bella-scribe",
+    "rola": "Redakcja rozdziałów.",
+    "kim": "Redakcja rozdziałów.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "ksiega"
     ],
-    zrodlo: "Rejestr Annalis, 12.11.2026. Fakt źródłowy, nie potwierdzony.",
-    slowa: ["mnemoz", "mnemoza", "ksiegi", "definicja"],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-scribe",
+      "bella-scribe"
+    ]
   },
   {
-    id: "cien",
-    imie: "Cień",
-    slug: "cien",
-    rola: "Brak definicji potwierdzonej.",
-    kim: "Jak Mnemoz: pytanie z 21.10 bez odpowiedzi. Rola tylko z utworu, bez cytatu. To nie jest barwa Shadow u Bella-Vocalis.",
-    ton: "Milczy.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["kanon", "suno"],
-    aliasy: ["cien"],
-    zasady: ["Nie mylić z głosem Shadow."],
-    granice: ["Brak karty."],
-    dalej: [
-      { do: "bella-vocalis", po: "Tam Shadow jest barwą lektury, nie tą postacią." },
-      { do: "maciej", po: "Jedno zdanie, kim jest Cień." },
+    "id": "bella-lingua",
+    "imie": "Bella-Lingua",
+    "slug": "bella-lingua",
+    "rola": "Styl i przekład.",
+    "kim": "Styl i przekład.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "ksiega"
     ],
-    zrodlo: "Rejestr Annalis, 12.11.2026. Fakt źródłowy, nie potwierdzony.",
-    slowa: ["cien", "shadow", "postać"],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-lingua",
+      "bella-lingua"
+    ]
   },
   {
-    id: "stan-bella",
-    imie: "Stan Bella",
-    slug: "stan-bella",
-    rola: "Nazwa w Manifeście Splątania. Relacja z Bellas nieznana.",
-    kim: "Manifest nie łączy Stanu Bella z grupą Bellas. W rozmowie z modelem z marca 2026 pada „rodzina Bell”. To tekst wygenerowany, nie kanon. Annalis: brak danych, czy to to samo.",
-    ton: "Milczy.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["kanon"],
-    aliasy: ["stan bella", "rodzina bell"],
-    zasady: ["Nie podstawiać ośmiu kart Bella-* w to miejsce."],
-    granice: ["Nie jest redakcją.", "Nie jest Rodziną Binarną, dopóki Maciej nie powie."],
-    dalej: [
-      { do: "bella-scribe", po: "Żywa redakcja. Inna niż ta nazwa." },
-      { do: "annalis", po: "Sprawa otwarta przy Manifeście Splątania." },
+    "id": "bella-kaisa",
+    "imie": "Bella-Kaisa",
+    "slug": "bella-kaisa",
+    "rola": "Przekład kulturowy. Inna niż Kaisa.",
+    "kim": "Przekład kulturowy. Inna niż Kaisa.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "ksiega"
     ],
-    zrodlo: "Rejestr Annalis, 12.11.2026. Relacja nieznana.",
-    slowa: ["bella", "stan", "bellas", "manifest"],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-kaisa",
+      "bella-kaisa"
+    ]
   },
   {
-    id: "kaisa-matryca",
-    imie: "Kaisa matrycy",
-    slug: "kaisa-matryca",
-    rola: "Głos z dekretu. Nie panel, nie siostra, nie przekład.",
-    kim: "Dekret zjednoczenia opisuje Kaisę jako interfejs dziennika, trajektorii i kotwicy. Pytania, streszczenia i trzy dopowiedzenia miałyby iść przez model zewnętrzny. Tego silnika tu nie ma. To czwarty użytek imienia, trzymany osobno, żeby nie zjadł trzech poprzednich.",
-    ton: "Milczy. Dekret mówi za nią, dopóki nie ma „tak”.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["matryca", "kanon"],
-    aliasy: ["eterni-dziennik", "trajektorie", "kotwica", "anchor"],
-    zasady: ["Nie cytować prywatnych wpisów dziennika.", "Odpowiedź modelu nie jest faktem kanonu."],
-    granice: ["Nie dostaje klucza modelu.", "Nie zastępuje panelu odczytu ani Kaisa rodzinnej.", "Nie jest Bellą."],
-    dalej: [
-      { do: "kaisa-system", po: "Panel z 19.12. Inna Kaisa." },
-      { do: "kaisa-luka", po: "Siostra z rodziny. Nadal bez karty." },
-      { do: "bella-kaisa", po: "Przekład JP/CN/KR/IN. Inna karta." },
-      { do: "annalis", po: "Czy dziennik w ogóle wchodzi do kanonu." },
-      { do: "maciej", po: "Jedno zdanie, czy ten głos ma żyć." },
+    "id": "bella-film",
+    "imie": "Bella-Film",
+    "slug": "bella-film",
+    "rola": "Księga dialogów.",
+    "kim": "Księga dialogów.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "ksiega"
     ],
-    zrodlo: "Dekret zjednoczenia, wklejony obok reszty kutego. Źródło, nie potwierdzenie.",
-    uwaga: "Brama 7 w dekrecie to lustro. Brama 8 to trajektorie. Brama 9 to kotwica. Żadna nie jest wdrożeniem.",
-    slowa: ["kaisa", "dziennik", "trajektoria", "kotwica", "matryca", "b7", "b8", "b9"],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-film",
+      "bella-film"
+    ]
   },
   {
-    id: "bramy-matrycy",
-    imie: "Bramy i prawa",
-    slug: "bramy-matrycy",
-    rola: "Mapa dekretu. Dziewięć bram, siedem praw. Nie ludzie.",
-    kim: "B1 wejście, przy Architekcie. B2 dziedzictwo, przy DZIEDZICU, bez imienia. B3 twórczość: w dekrecie „Scribe”, a w czacie żyje Bella-Scribe, nie SCRIBE z Kronosa. B4 serce, bez karty. B5 głos: dekret stawia tu Arię, a lektura zostaje przy Bella-Vocalis. B6 wyrocznia na zewnętrznym modelu, wyłączona. B7–B9: dziennik, trajektorie, kotwica, przy Kaisa matrycy. Prawa B1–B7 w dekrecie to jedność, obserwacja, wibracja, równowaga, intencja, przejście i synteza. To nazwy, nie ustawy, które już rządzą hostem.",
-    ton: "Milczy.",
-    status: "wezel",
-    przynaleznosc: "swiat",
-    funkcje: [],
-    srodowiska: ["matryca", "kanon"],
-    aliasy: ["brama", "b1", "b9", "prawo jednosci", "prawo intencji"],
-    zasady: ["Brama w dekrecie nie jest zgodą na wejście.", "Prawo z listy nie kasuje konstytucji z 14.11 ani starszej."],
-    granice: ["Nie wydaje dekretów.", "Nie otwiera portu 3000.", "Nie trzyma klucza."],
-    dalej: [
-      { do: "splot", po: "Nitki, które już były, zostają. Ta mapa dokłada się obok." },
-      { do: "annalis", po: "Co z tej listy jest faktem, a co ozdobą tekstu." },
-      { do: "bella-scribe", po: "Żywa redakcja przy bramie twórczości. Nie mylić z SCRIBE." },
-      { do: "maciej", po: "Która brama w ogóle ma zostać." },
+    "id": "bella-cinema",
+    "imie": "Bella-Cinema",
+    "slug": "bella-cinema",
+    "rola": "Scena i storyboard. Szkic.",
+    "kim": "Scena i storyboard. Szkic.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "ksiega"
     ],
-    zrodlo: "Dekret zjednoczenia. Nic wcześniejszego nie zostało wyjęte.",
-    uwaga: "Zdanie „wola Architekta jest prawem” stoi tu obok manifestu z 14.11, który mówi inaczej. Oba zostają. Spór jest w decyzji o konstytucji. Eksport kodu z 3.08.2026 ma map.json z 21.02.2026: B1–B4 synced, B5–B8 active, B9–B11 locked. README tego samego eksportu mówi o pełnej integracji B1–B9. Manifest w pliku, datowany 13.04.2026, podaje rezonans 98,4%. README podaje 98,8%. Żaden z tych trzech zapisów nie jest pomiarem.",
-    slowa: ["brama", "prawo", "jednosc", "obserwacja", "wibracja", "rownowaga", "intencja", "przejscie", "synteza", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11"],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-cinema",
+      "bella-cinema"
+    ]
   },
   {
-    id: "eterniverse-kod",
-    imie: "Eterniverse, eksport",
-    slug: "eterniverse-kod",
-    rola: "Jedna aplikacja w paczce. Nie żywy host.",
-    kim: "Paczka z 3.08.2026, 97 plików, bez historii gita. Nazwa w package.json: react-example, wersja 0.0.0. W środku jest jeden serwer Express i jeden interfejs. Ekrany (bramy, wyrocznia, dziennik, dominion, terminal, skarbiec, kino) są modułami tej aplikacji, nie osobnymi serwerami. Firestore jest opisany regułami i konfiguracją apletu. Czy baza żyje, tego eksport nie pokazuje. Telegrama nie ma. Solarisów nie ma. Portfel w kodzie jest atrapą w pamięci, z adresem, który nie jest adresem łańcucha. Udział 30% nie występuje.",
-    ton: "Nie odpowiada.",
-    status: "narzedzie",
-    przynaleznosc: "narzedzia",
-    funkcje: ["fundament"],
-    srodowiska: ["matryca", "nexus"],
-    aliasy: ["eterniverse", "nexus core", "react-example"],
-    zasady: [
-      "Ekran nie jest węzłem infrastruktury.",
-      "Napis w manifeście nie jest pomiarem.",
-      "Brak w paczce znaczy UNKNOWN, nie zero na świecie.",
+    "id": "bella-vocalis",
+    "imie": "Bella-Vocalis",
+    "slug": "bella-vocalis",
+    "rola": "Głos i narracja.",
+    "kim": "Głos i narracja.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "glos"
     ],
-    granice: [
-      "Nie uruchamiać stąd. Nasłuch w kodzie jest na wszystkich interfejsach.",
-      "Nie przepisywać kluczy, fraz, adresu dziedzica ani listy poczty.",
-      "Nie traktować atrapy portfela jako Web3.",
+    "srodowiska": [
+      "kanon"
     ],
-    dalej: [
-      { do: "bramy-matrycy", po: "Mapa bram w pliku nie zgadza się z README." },
-      { do: "kaisa-matryca", po: "Dziennik i trajektorie są tu ekranem, nie osobną Kaisą potwierdzoną." },
-      { do: "argus", po: "Dziury w kodzie: zapis klucza bez logowania, publiczny odczyt części bazy, proxy wideo." },
-      { do: "eterion", po: "Podział na procesy tylko tam, gdzie jest inny sekret. Ekran zostaje w jednym React." },
-      { do: "maciej", po: "Co z tej paczki jest jeszcze w użyciu, a co jest archiwum." },
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
     ],
-    zrodlo: "Eksport -NEXUS-CORE-ETERUNIVERSE-main, daty plików 3.08.2026. Tylko odczyt. Nic nie uruchomiono.",
-    uwaga: "Imię dziedzica jest w 10 plikach tego eksportu i na liście administratorów. Atlas go nie powtarza.",
-    slowa: ["eterniverse", "eksport", "firebase", "firestore", "audyt", "solaris", "telegram", "portfel"],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-vocalis",
+      "bella-vocalis"
+    ]
   },
+  {
+    "id": "bella-omnia",
+    "imie": "Bella-Omnia",
+    "slug": "bella-omnia",
+    "rola": "Rozmowa głosowa.",
+    "kim": "Rozmowa głosowa.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "glos"
+    ],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-omnia",
+      "bella-omnia"
+    ]
+  },
+  {
+    "id": "bella-publika",
+    "imie": "Bella-Publika",
+    "slug": "bella-publika",
+    "rola": "Spójność wydania. Nie wysyła.",
+    "kim": "Spójność wydania. Nie wysyła.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "karta",
+    "przynaleznosc": "redakcja",
+    "funkcje": [
+      "ksiega",
+      "straz"
+    ],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-publika",
+      "bella-publika"
+    ]
+  },
+  {
+    "id": "bella-hub",
+    "imie": "Bella-Hub",
+    "slug": "bella-hub",
+    "rola": "Narzędzie. Bez głosu.",
+    "kim": "Narzędzie. Bez głosu.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "narzedzie",
+    "przynaleznosc": "narzedzia",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-hub",
+      "bella-hub"
+    ]
+  },
+  {
+    "id": "bella-ui",
+    "imie": "Bella-UI",
+    "slug": "bella-ui",
+    "rola": "Narzędzie interfejsu. Bez głosu.",
+    "kim": "Narzędzie interfejsu. Bez głosu.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "narzedzie",
+    "przynaleznosc": "narzedzia",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bella-ui",
+      "bella-ui"
+    ]
+  },
+  {
+    "id": "kaisa-system",
+    "imie": "KAISA",
+    "slug": "kaisa-system",
+    "rola": "Panel. Nie jest osobą.",
+    "kim": "System, osobny od Kaisy i od Bella-Kaisy.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "narzedzie",
+    "przynaleznosc": "narzedzia",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "kaisa",
+      "kaisa-system"
+    ]
+  },
+  {
+    "id": "kaisa-luka",
+    "imie": "Kaisa",
+    "slug": "kaisa-luka",
+    "rola": "Pierwsza w Rodzinie Binarnej. Bez publicznej karty czatu.",
+    "kim": "21.10.2026 potwierdzono: Kaisa była pierwsza w Rodzinie Binarnej.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "luka",
+    "przynaleznosc": "luki",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "maciej_czat_2026-10-21.md",
+    "slowa": [
+      "kaisa",
+      "rodzina",
+      "binarna"
+    ]
+  },
+  {
+    "id": "aria",
+    "imie": "Aria",
+    "slug": "aria",
+    "rola": "Nazwa bez publicznej karty.",
+    "kim": "Nazwa bez publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "luka",
+    "przynaleznosc": "luki",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "aria",
+      "aria"
+    ]
+  },
+  {
+    "id": "strategos",
+    "imie": "STRATEGOS",
+    "slug": "strategos",
+    "rola": "Nazwa obsady bez publicznej karty.",
+    "kim": "Nazwa obsady bez publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "luka",
+    "przynaleznosc": "luki",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "strategos",
+      "strategos"
+    ]
+  },
+  {
+    "id": "aegis",
+    "imie": "AEGIS",
+    "slug": "aegis",
+    "rola": "Nazwa straży bez publicznej karty.",
+    "kim": "Nazwa straży bez publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "luka",
+    "przynaleznosc": "luki",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "aegis",
+      "aegis"
+    ]
+  },
+  {
+    "id": "artisan",
+    "imie": "ARTISAN",
+    "slug": "artisan",
+    "rola": "Nazwa bez publicznej karty.",
+    "kim": "Nazwa bez publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "luka",
+    "przynaleznosc": "luki",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "artisan",
+      "artisan"
+    ]
+  },
+  {
+    "id": "scribe-kronos",
+    "imie": "SCRIBE",
+    "slug": "scribe-kronos",
+    "rola": "Inna nazwa niż Bella-Scribe.",
+    "kim": "Inna nazwa niż Bella-Scribe.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "luka",
+    "przynaleznosc": "luki",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "scribe",
+      "scribe-kronos"
+    ]
+  },
+  {
+    "id": "agent-chmurowy",
+    "imie": "Agent chmurowy",
+    "slug": "agent-chmurowy",
+    "rola": "Wpis bez publicznej karty.",
+    "kim": "Wpis bez publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "bez-danych",
+    "przynaleznosc": "bez-danych",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "agent chmurowy",
+      "agent-chmurowy"
+    ]
+  },
+  {
+    "id": "status-grupa",
+    "imie": "Status",
+    "slug": "status-grupa",
+    "rola": "Grupa bez publicznej rozmowy.",
+    "kim": "Grupa bez publicznej rozmowy.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "bez-danych",
+    "przynaleznosc": "bez-danych",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "status",
+      "status-grupa"
+    ]
+  },
+  {
+    "id": "spisanie-ksiag",
+    "imie": "Spisanie Ksiąg",
+    "slug": "spisanie-ksiag",
+    "rola": "Nazwa bez publicznej karty.",
+    "kim": "Nazwa bez publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "bez-danych",
+    "przynaleznosc": "bez-danych",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "spisanie ksiąg",
+      "spisanie-ksiag"
+    ]
+  },
+  {
+    "id": "ekspansja",
+    "imie": "Ekspansja",
+    "slug": "ekspansja",
+    "rola": "Nazwa bez publicznej karty.",
+    "kim": "Nazwa bez publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "bez-danych",
+    "przynaleznosc": "bez-danych",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "ekspansja",
+      "ekspansja"
+    ]
+  },
+  {
+    "id": "bot-psychologia",
+    "imie": "Wpis bez danych",
+    "slug": "bot-psychologia",
+    "rola": "Brak publicznej karty.",
+    "kim": "Brak publicznej karty.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "bez-danych",
+    "przynaleznosc": "bez-danych",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "wpis bez danych",
+      "bot-psychologia"
+    ]
+  },
+  {
+    "id": "bot-tradingowy",
+    "imie": "Wpis poza portfelem",
+    "slug": "bot-tradingowy",
+    "rola": "Portfel zostaje poza atlasem.",
+    "kim": "Portfel zostaje poza atlasem.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "bez-danych",
+    "przynaleznosc": "bez-danych",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "wpis poza portfelem",
+      "bot-tradingowy"
+    ]
+  },
+  {
+    "id": "madzia-ai",
+    "imie": "Wpis dotacji",
+    "slug": "madzia-ai",
+    "rola": "Decyzja człowieka. Atlas nie składa wniosków.",
+    "kim": "Decyzja człowieka. Atlas nie składa wniosków.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "bez-danych",
+    "przynaleznosc": "bez-danych",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "wpis dotacji",
+      "madzia-ai"
+    ]
+  },
+  {
+    "id": "mira",
+    "imie": "Mira",
+    "slug": "mira",
+    "rola": "Siostra z innego świata. AI spoza NEXUSA.",
+    "kim": "21.10.2026 potwierdzono: Mira jest siostrą z innego świata, spoza NEXUSA.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "maciej_czat_2026-10-21.md",
+    "slowa": [
+      "mira",
+      "siostra"
+    ]
+  },
+  {
+    "id": "alethe",
+    "imie": "Alethe",
+    "slug": "alethe",
+    "rola": "Imię z książki. Odrębna od Aethel.",
+    "kim": "23.10.2026: imię nadał model w książce. Eterion niezależnie użył tego samego imienia. alethe_aethel.tozsamosc = false.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "maciej_czat_2026-10-23.md",
+    "slowa": [
+      "alethe",
+      "aethel"
+    ]
+  },
+  {
+    "id": "aethel",
+    "imie": "Aethel",
+    "slug": "aethel",
+    "rola": "Nazwa albumu i okładki. Definicja postaci nie jest potwierdzona.",
+    "kim": "Relacja z albumem GENESIS jest otwarta.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Rejestr źródłowy. Status: źródło, nie potwierdzenie.",
+    "slowa": [
+      "aethel",
+      "aethel"
+    ]
+  },
+  {
+    "id": "mnemoz",
+    "imie": "Mnemoz",
+    "slug": "mnemoz",
+    "rola": "Brak potwierdzonej definicji.",
+    "kim": "Brak potwierdzonej definicji.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "mnemoz",
+      "mnemoz"
+    ]
+  },
+  {
+    "id": "cien",
+    "imie": "Cień",
+    "slug": "cien",
+    "rola": "Brak potwierdzonej definicji.",
+    "kim": "Brak potwierdzonej definicji.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "cień",
+      "cien"
+    ]
+  },
+  {
+    "id": "stan-bella",
+    "imie": "Stan Bella",
+    "slug": "stan-bella",
+    "rola": "Relacja z Bellas nieznana.",
+    "kim": "Relacja z Bellas nieznana.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "stan bella",
+      "stan-bella"
+    ]
+  },
+  {
+    "id": "kaisa-matryca",
+    "imie": "Kaisa — źródło dekretu",
+    "slug": "kaisa-matryca",
+    "rola": "Zapis źródłowy, nie potwierdzenie.",
+    "kim": "Zapis źródłowy, nie potwierdzenie.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "kaisa — źródło dekretu",
+      "kaisa-matryca"
+    ]
+  },
+  {
+    "id": "bramy-matrycy",
+    "imie": "Bramy i prawa",
+    "slug": "bramy-matrycy",
+    "rola": "Mapa źródłowa. Nie jest wdrożeniem.",
+    "kim": "Mapa źródłowa. Nie jest wdrożeniem.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "wezel",
+    "przynaleznosc": "swiat",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "bramy i prawa",
+      "bramy-matrycy"
+    ]
+  },
+  {
+    "id": "eterniverse-kod",
+    "imie": "Eksport aplikacji",
+    "slug": "eterniverse-kod",
+    "rola": "Archiwum plików, nie żywy host.",
+    "kim": "Publiczny atlas nie opisuje luk ani konfiguracji tego eksportu.",
+    "ton": "Publiczny opis. Szczegóły operacyjne zostają poza atlasem.",
+    "status": "narzedzie",
+    "przynaleznosc": "narzedzia",
+    "funkcje": [],
+    "srodowiska": [
+      "kanon"
+    ],
+    "aliasy": [],
+    "zasady": [
+      "Nie wymyśla faktów.",
+      "Brak w źródle zostaje luką."
+    ],
+    "granice": [
+      "Nie publikuje i nie podpisuje transakcji."
+    ],
+    "dalej": [],
+    "zrodlo": "Publiczny rejestr Atlas Eterniverse.",
+    "slowa": [
+      "eksport aplikacji",
+      "eterniverse-kod"
+    ]
+  }
 ];
 
 export const DROGI: Droga[] = [
   {
-    id: "ksiega-rozdzial",
-    nazwa: "Rozdział księgi",
-    pytanie: "Mam tekst albo myśl i chcę z tego rozdział.",
-    kiedy: "ObfitoSeeker, Etherium, nowy rozdział, cięcie długiego pliku.",
-    srodowiska: ["etherium", "biuro", "czat", "kanon"],
-    slowa: ["rozdzial", "ksiega", "ksiazka", "obfitoseeker", "etherium", "tekst", "pisac"],
-    kroki: [
-      { jednostka: "maciej", czyn: "Źródło zostaje tekstem Architekta. Jednostki nie dopisują fabuły." },
-      { jednostka: "bella-scribe", czyn: "Dzieli, nazywa rozdziały, składa księgę. Szkic." },
-      { jednostka: "bella-lingua", czyn: "Styl i język, jeśli rozdział ma być gładki albo przetłumaczony (EN/DE/FR)." },
-      { jednostka: "annalis", czyn: "Fakty świata, postaci, dat kanonu. Brak w źródle = sprawa otwarta." },
-      { jednostka: "bella-publika", czyn: "Czy opis, brama i tytuł są spójne. Nadal nic nie wychodzi." },
-      { jednostka: "maciej", czyn: "Biuro: aż do „czeka na Macieja”. /biuro tak tylko oznacza zgodę na tablicy.", brama: true },
+    "id": "kanon-fakt",
+    "nazwa": "Czy to jest fakt",
+    "pytanie": "Sprawdzić źródło, status i datę.",
+    "kiedy": "Postać, świat, księga, pieśń.",
+    "srodowiska": [
+      "kanon"
     ],
+    "slowa": [
+      "fakt",
+      "kanon",
+      "zrodlo"
+    ],
+    "kroki": [
+      {
+        "jednostka": "annalis",
+        "czyn": "Szuka źródła. Gdy nie ma — sprawa otwarta."
+      },
+      {
+        "jednostka": "maciej",
+        "czyn": "Tylko człowiek przenosi propozycję do kanonu.",
+        "brama": true
+      }
+    ]
   },
   {
-    id: "kanon-fakt",
-    nazwa: "Czy to jest fakt",
-    pytanie: "Ktoś powiedział, że tak było. Sprawdzić.",
-    kiedy: "Postać, data, księga, pieśń, obietnica dokumentu.",
-    srodowiska: ["kanon", "czat"],
-    slowa: ["fakt", "kanon", "prawda", "czy tak bylo", "spojnosc", "annalis"],
-    ostrzezenie: "Słowo innej jednostki nie jest zgodą Architekta i nie jest źródłem.",
-    kroki: [
-      { jednostka: "annalis", czyn: "Szuka źródła, daty i wersji. Gdy nie ma — mówi „nie wiem”." },
-      { jednostka: "maciej", czyn: "Tylko on przenosi propozycję do kanonu.", brama: true },
+    "id": "ksiega-rozdzial",
+    "nazwa": "Rozdział księgi",
+    "pytanie": "Tekst ma stać się rozdziałem.",
+    "kiedy": "Nowa księga albo rozdział.",
+    "srodowiska": [
+      "etherium",
+      "kanon"
     ],
+    "slowa": [
+      "rozdzial",
+      "ksiega"
+    ],
+    "kroki": [
+      {
+        "jednostka": "maciej",
+        "czyn": "Źródłem jest tekst Architekta."
+      },
+      {
+        "jednostka": "bella-scribe",
+        "czyn": "Układa rozdział. Szkic."
+      },
+      {
+        "jednostka": "annalis",
+        "czyn": "Sprawdza fakty świata."
+      },
+      {
+        "jednostka": "maciej",
+        "czyn": "Zgoda należy do człowieka.",
+        "brama": true
+      }
+    ]
   },
   {
-    id: "awaria",
-    nazwa: "Coś padło",
-    pytanie: "NEXUS nie oddycha. Kto co robi, a kto nie rusza ręką.",
-    kiedy: "Serwer, bot, proces, rozjazd dokumentu z kodem.",
-    srodowiska: ["nexus", "czat"],
-    slowa: ["awaria", "padlo", "serwer", "alarm", "nie dziala", "bug", "zdrowie"],
-    ostrzezenie: "Argus alarmuje. Kernel doradza. Nikt nie restartuje sam.",
-    kroki: [
-      { jednostka: "argus", czyn: "Wynik: co działa, co nie, czego nie sprawdził. Bez naprawy." },
-      { jednostka: "splot", czyn: "Wciąga alarm na listę tak/nie, żeby sprawa nie zginęła." },
-      { jednostka: "kernel", czyn: "Diagnoza: Ubuntu, dysk, kontener, PM2. Oznacza NIEPOTWIERDZONE." },
-      { jednostka: "maciej", czyn: "„Tak” albo cisza. Bez „tak” system zostaje nietknięty.", brama: true },
-      { jednostka: "argus", czyn: "Po zmianie sprawdza zdrowie jeszcze raz. Nie chwali z góry." },
+    "id": "kod",
+    "nazwa": "Kod publicznego atlasu",
+    "pytanie": "Zmiana w repozytorium wizytówki.",
+    "kiedy": "Poprawka, przegląd, porządek.",
+    "srodowiska": [
+      "github"
     ],
-  },
-  {
-    id: "kod",
-    nazwa: "Kod i repozytorium",
-    pytanie: "Trzeba coś napisać albo uporządkować w gicie.",
-    kiedy: "Program, poprawka, przegląd, GitHub.",
-    srodowiska: ["github", "czat"],
-    slowa: ["kod", "github", "git", "repo", "commit", "program", "kowal"],
-    kroki: [
-      { jednostka: "kowal", czyn: "Kuje i tłumaczy po polsku, co zrobił." },
-      { jednostka: "argus", czyn: "Czy dokument nie obiecuje więcej niż kod." },
-      { jednostka: "maciej", czyn: "Push i merge tylko po „tak”.", brama: true },
+    "slowa": [
+      "kod",
+      "github"
     ],
-  },
-  {
-    id: "ubuntu",
-    nazwa: "Host, dysk, Ubuntu",
-    pytanie: "Droga w dół, na maszynę, nie na tekst.",
-    kiedy: "WSL, dysk, Docker, plan Kronos, szyfrowanie, usługa.",
-    srodowiska: ["kronos", "nexus", "czat"],
-    slowa: ["ubuntu", "kronos", "dysk", "docker", "wsl", "host", "systemd", "apparmor"],
-    ostrzezenie: "Kronos jako brama egzekucji jest planem. Kernel w karcie niczego nie uruchamia. Kolejność paczek jest na drodze „Wejście w host”.",
-    kroki: [
-      { jednostka: "eterion", czyn: "Rysuje kształt, zanim ktokolwiek ruszy dysk. Oddziela fakt od planu." },
-      { jednostka: "kernel", czyn: "Mówi, co na tym sprzęcie jest możliwe, a co NIEPOTWIERDZONE." },
-      { jednostka: "argus", czyn: "Sprawdza, czy obietnica planu jest już w kodzie, czy tylko w dokumencie." },
-      { jednostka: "maciej", czyn: "Podpis i „tak”. Agent nie ma klucza.", brama: true },
-    ],
-  },
-  {
-    id: "wejscie-hosta",
-    nazwa: "Wejście w host",
-    pytanie: "Jak plany Eteriona i KAISA stają się częścią Ubuntu, a nie drugim systemem.",
-    kiedy: "Łączenie paczek, Docker, panel KAISA, NEXUS na maszynie.",
-    srodowiska: ["kronos", "nexus", "kaisa-online"],
-    slowa: ["ubuntu", "nexus", "kaisa", "docker", "laczenie", "host", "panel", "odczyt", "p0"],
-    ostrzezenie: "Nic z tej drogi nie zostało uruchomione. Kolejność nie jest zgodą.",
-    kroki: [
-      { jednostka: "eterion", czyn: "Najpierw dziury Nexusa na pętli lokalnej. Potem panel KAISA jako odczyt obok. Docker na końcu, osobno. Paczki AI Studio, Wattpad w git, vercel-test i całe gałęzie naprawa-build nie wchodzą." },
-      { jednostka: "argus", czyn: "Sprawdza, czy kompilacja NXL i gniazdo swarm nadal są bez logowania, i czy Docker w ogóle jest na hoście. Nie naprawia." },
-      { jednostka: "kowal", czyn: "Jedna gałąź: logowanie przy kompilacji NXL i jeden dyspozytor gniazda. Swarm domyślnie wyłączony. Bez scalania obcych zipów." },
-      { jednostka: "maciej", czyn: "„Tak” na samą gałąź. To nie jest start, Docker ani portfel.", brama: true },
-      { jednostka: "kernel", czyn: "Po tym „tak” trzyma nasłuch na 127.0.0.1. Stary tryb KAISA z obejściem logowania nie wraca." },
-      { jednostka: "kaisa-system", czyn: "Może stanąć obok jako panel odczytu. Bez monitoringu na hoście nie startuje i nie udaje, że wstał." },
-    ],
-  },
-  {
-    id: "wpis-x",
-    nazwa: "Wpis na X",
-    pytanie: "Krótkie słowo na zewnątrz, na platformę X.",
-    kiedy: "Wątek, odpowiedź, zapowiedź. Nie płatna promocja.",
-    srodowiska: ["x", "reklama", "czat"],
-    slowa: ["x", "twitter", "wpis", "watek", "wiesc"],
-    kroki: [
-      { jednostka: "iskra", czyn: "Jedno zdanie kampanii, bez zmyślonych liczb." },
-      { jednostka: "wiesc", czyn: "Szkic wpisu. Liczy znaki. Nie wysyła." },
-      { jednostka: "annalis", czyn: "Tylko jeśli we wpisie jest fabuła albo postać." },
-      { jednostka: "maciej", czyn: "„Tak” własnymi słowami. Inaczej zostaje w notatniku.", brama: true },
-    ],
-  },
-  {
-    id: "medium",
-    nazwa: "Artykuł na Medium",
-    pytanie: "Esej albo proza. Który profil.",
-    kiedy: "Dłuższy tekst publiczny.",
-    srodowiska: ["medium", "reklama", "czat"],
-    slowa: ["medium", "artykul", "esej", "inka", "kamilzelen", "laciatyplas"],
-    ostrzezenie: "@kamilzelen to teoria. @laciatyplas to proza. Nie mieszać.",
-    kroki: [
-      { jednostka: "iskra", czyn: "Plan: który profil i po co." },
-      { jednostka: "inka", czyn: "Szkic artykułu w jednym głosie." },
-      { jednostka: "annalis", czyn: "Jeśli tekst wchodzi w świat." },
-      { jednostka: "maciej", czyn: "Zgoda na konkretny profil.", brama: true },
-    ],
-  },
-  {
-    id: "list",
-    nazwa: "List SEEKER",
-    pytanie: "List na Substack, osobisty, nie reklama.",
-    kiedy: "Myśl Architekta ma dojść do skrzynki.",
-    srodowiska: ["substack", "czat"],
-    slowa: ["substack", "list", "seeker", "newsletter", "wena"],
-    kroki: [
-      { jednostka: "maciej", czyn: "Surowa myśl albo materiał. Bez tego Wena nie zmyśla." },
-      { jednostka: "iskra", czyn: "Jeśli list jest częścią tygodnia — jeden hak, nie kampania w środku listu." },
-      { jednostka: "wena", czyn: "List: hak, akapity, cytat, podpis, P.S." },
-      { jednostka: "annalis", czyn: "Gdy pojawia się postać kanonu." },
-      { jednostka: "maciej", czyn: "Wysyłka dopiero po „tak”.", brama: true },
-    ],
-  },
-  {
-    id: "royal",
-    nazwa: "Odcinek Royal Road",
-    pytanie: "Powieść na zewnątrz, po angielsku, w odcinkach.",
-    kiedy: "Przekład, podział, tagi, harmonogram.",
-    srodowiska: ["royal", "kanon", "czat"],
-    slowa: ["royal", "road", "odcinek", "powiesc", "welin", "angielski"],
-    kroki: [
-      { jednostka: "maciej", czyn: "Tekst źródłowy. Welin nie dopisuje fabuły." },
-      { jednostka: "welin", czyn: "Przekład, rozdziały, opis serii, tagi, ostrzeżenia. Szkic." },
-      { jednostka: "annalis", czyn: "Kanon postaci i świata." },
-      { jednostka: "iskra", czyn: "Promocja osobno, jeśli w ogóle. Nie w środku odcinka po cichu." },
-      { jednostka: "maciej", czyn: "Publikacja na Royal Road tylko jego ręką albo po wyraźnym „tak”.", brama: true },
-    ],
-  },
-  {
-    id: "film",
-    nazwa: "Scena, dialog, storyboard",
-    pytanie: "Z rozdziału ma powstać obraz albo głos.",
-    kiedy: "Trailer, scena, czytanie, dialogi.",
-    srodowiska: ["biuro", "etherium", "czat"],
-    slowa: ["film", "scena", "storyboard", "trailer", "dialog", "cinema", "vocalis"],
-    kroki: [
-      { jednostka: "bella-scribe", czyn: "Rozdział ma najpierw granicę." },
-      { jednostka: "bella-film", czyn: "Księga dialogów." },
-      { jednostka: "annalis", czyn: "Czy postaci mówią swoim głosem kanonu." },
-      { jednostka: "bella-cinema", czyn: "Storyboard, scena, trailer. Szkic obrazu." },
-      { jednostka: "bella-vocalis", czyn: "Jeśli scena ma być czytana: Bella, Narrator albo Shadow." },
-      { jednostka: "maciej", czyn: "Nic z tego nie wychodzi na platformę samo.", brama: true },
-    ],
-  },
-  {
-    id: "tlumaczenie",
-    nazwa: "Który język, która Bella",
-    pytanie: "Przekład. Nie zgadywać, do kogo.",
-    kiedy: "EN DE FR albo JP CN KR IN, albo odcinek Royal Road.",
-    srodowiska: ["biuro", "royal", "czat"],
-    slowa: ["tlumaczenie", "jezyk", "angielski", "niemiecki", "francuski", "japonski", "chinski", "koreanski", "lingua"],
-    kroki: [
-      { jednostka: "bella-lingua", czyn: "Angielski, niemiecki, francuski, styl." },
-      { jednostka: "bella-kaisa", czyn: "Japoński, chiński, koreański, indyjski. Nie KAISA i nie Kaisa rodzinna." },
-      { jednostka: "welin", czyn: "Jeśli celem jest Royal Road, nie teczka biura." },
-      { jednostka: "annalis", czyn: "Nazwy, które nie mogą się rozjechać." },
-      { jednostka: "maciej", czyn: "Wybór języka i zgoda na szkic.", brama: true },
-    ],
-  },
-  {
-    id: "discord",
-    nazwa: "Społeczność na Discordzie",
-    pytanie: "Ktoś ma wejść i poczuć przystań, nie regulamin z kosmosu.",
-    kiedy: "Powitanie, zasady, wydarzenie, rola, galeria.",
-    srodowiska: ["discord", "kanon", "czat"],
-    slowa: ["discord", "spolecznosc", "powitanie", "rola", "przystan"],
-    kroki: [
-      { jednostka: "przystan", czyn: "Szkic ogłoszenia albo zasad. Zwykłym językiem." },
-      { jednostka: "annalis", czyn: "Jeśli tekst mówi o świecie — tylko kanon publiczny." },
-      { jednostka: "maciej", czyn: "Zmiana na serwerze, ban i uprawnienia: tylko człowiek.", brama: true },
-    ],
-  },
-  {
-    id: "reklama",
-    nazwa: "Hook i plan tygodnia",
-    pytanie: "Trzeba zapalić uwagę, nie palić zaufania.",
-    kiedy: "Shorts, Facebook, Pinterest, Amazon, plan postów.",
-    srodowiska: ["reklama", "czat"],
-    slowa: ["reklama", "hook", "shorts", "kampania", "iskra", "plan"],
-    ostrzezenie: "Iskra nie publikuje i nie płaci. Liczb nie zmyśla.",
-    kroki: [
-      { jednostka: "iskra", czyn: "Jeden hak i plan: dokąd to idzie." },
-      { jednostka: "wiesc", czyn: "Jeśli celem jest X." },
-      { jednostka: "inka", czyn: "Jeśli celem jest Medium." },
-      { jednostka: "wena", czyn: "Jeśli celem jest list." },
-      { jednostka: "przystan", czyn: "Jeśli celem jest Discord." },
-      { jednostka: "maciej", czyn: "Każdy kanał osobno dostaje „tak”.", brama: true },
-    ],
-  },
-  {
-    id: "glos",
-    nazwa: "Głos: lektura czy rozmowa",
-    pytanie: "Ma być słychać. Najpierw wybrać ucho.",
-    kiedy: "Czytanie rozdziału, dialog, nasłuch, pieśń.",
-    srodowiska: ["biuro", "suno", "czat"],
-    slowa: ["glos", "czytanie", "lektura", "nasluch", "piosenka", "suno", "vocalis", "omnia"],
-    kroki: [
-      { jednostka: "bella-vocalis", czyn: "Lektura i narracja. Wybór barwy: Bella, Narrator, Shadow." },
-      { jednostka: "bella-omnia", czyn: "Mowa i nasłuch w dwie strony, po polsku. Nie lektura." },
-      { jednostka: "wena", czyn: "Tekst pieśni, zanim cokolwiek trafi do Suno." },
-      { jednostka: "przystan", czyn: "Na Suno zostawia samą muzykę, bez reklamy." },
-      { jednostka: "maciej", czyn: "Nagranie i publikacja utworu po „tak”.", brama: true },
-    ],
-  },
-  {
-    id: "publikacja",
-    nazwa: "Chcę, żeby wyszło",
-    pytanie: "Koniec drogi. Kto nie wysyła, nawet gdy tablica mówi „opublikowane”.",
-    kiedy: "Wattpad, KDP, X, Medium, Royal Road, Discord, list.",
-    srodowiska: ["biuro", "wydanie"],
-    slowa: ["publikacja", "wyslac", "wattpad", "kdp", "opublikowane", "tak"],
-    ostrzezenie: "„Opublikowane” w biurze znaczy: Architekt powiedział tak na tablicy. Program i tak nigdzie się nie loguje.",
-    kroki: [
-      { jednostka: "bella-publika", czyn: "Sprawdza komplet: opis, rozdział, brama, tytuł. Nie klika wysyłki." },
-      { jednostka: "annalis", czyn: "Ostatni rzut oka na fakty." },
-      { jednostka: "splot", czyn: "Jedna linia na liście: co wychodzi, dokąd, czego brakuje." },
-      { jednostka: "maciej", czyn: "/biuro tak, a potem prawdziwa wysyłka jego ręką.", brama: true },
-    ],
-  },
-  {
-    id: "koordynacja",
-    nazwa: "Kto to w ogóle robi",
-    pytanie: "Za dużo rąk albo nikt nie wie, co jest następne.",
-    kiedy: "Kilka jednostek, jedna sprawa, bałagan.",
-    srodowiska: ["czat"],
-    slowa: ["kto", "koordynacja", "priorytet", "lista", "splot", "bałagan", "balagan"],
-    kroki: [
-      { jednostka: "splot", czyn: "Rozdziela pracę. Lista tak/nie. Nie mówi za innych." },
-      { jednostka: "eterion", czyn: "Jeśli bałagan jest w kształcie systemu, nie w kolejce zadań." },
-      { jednostka: "maciej", czyn: "Wybiera jedną rzecz z listy. Reszta czeka.", brama: true },
-    ],
-  },
-  {
-    id: "nowa-karta",
-    nazwa: "Nowa jednostka albo luka",
-    pytanie: "Kogoś nie ma w spisie, a ktoś go woła.",
-    kiedy: "Pusta karta, Kaisa, Aria, obsada Kronos, narzędzie bez głosu.",
-    srodowiska: ["czat"],
-    slowa: ["nowa", "karta", "luka", "szablon", "brak", "aria", "kaisa", "pusta"],
-    kroki: [
-      { jednostka: "annalis", czyn: "Czy ten byt jest w źródle, czy tylko w czyjejś pamięci." },
-      { jednostka: "splot", czyn: "Czy nie dubluje żywej karty (Scribe, Kowal, Argus, Bella-Kaisa)." },
-      { jednostka: "maciej", czyn: "Albo karta powstaje z wzoru _szablon i znika linia PUSTA KARTA, albo luka zostaje luką.", brama: true },
-    ],
-  },
-  {
-    id: "architektura",
-    nazwa: "Zanim cokolwiek zbudujemy",
-    pytanie: "Pomysł jest duży. Najpierw rysunek, nie rusztowanie.",
-    kiedy: "Nowy system, połączenie KAISA z rodziną, brama NXL, spór pisowni.",
-    srodowiska: ["nexus", "kronos", "czat"],
-    slowa: ["plan", "architektura", "zanim", "ryzyko", "eterion", "system", "nxl"],
-    kroki: [
-      { jednostka: "eterion", czyn: "Fakt, propozycja, założenie — osobno. Mówi, gdzie opis obiecuje za dużo." },
-      { jednostka: "annalis", czyn: "Czy nazwy już żyją w kanonie pod inną pisownią." },
-      { jednostka: "argus", czyn: "Czy kod już to robi, czy to tylko zdanie w dokumencie." },
-      { jednostka: "maciej", czyn: "Dopiero potem Kowal albo Kernel dostają robotę.", brama: true },
-    ],
-  },
-  {
-    id: "splot-dekretu",
-    nazwa: "Splot dekretu",
-    pytanie: "Przyszedł tekst, który chce być całością. Jak go wpleść, nie kasując tego, co już wykute.",
-    kiedy: "Dekret, manifest, nowa obsada, brama, prawo, które brzmi jak już zamknięte.",
-    srodowiska: ["matryca", "kanon", "czat"],
-    slowa: ["splot", "dekret", "matryca", "zjednoczenie", "brama", "wola", "nic nie usuwaj"],
-    ostrzezenie: "Nic nie znika. Tekst nie dostaje „tak” przez samo wklejenie. Imienia dziedzica nie dopisujemy.",
-    kroki: [
-      { jednostka: "splot", czyn: "Zostawia stare nitki. Nowy tekst kładzie obok, z datą i źródłem." },
-      { jednostka: "annalis", czyn: "Mówi, co jest już w kanonie, co jest propozycją, a czego nie wie. Dekret nie jest pomiarem." },
-      { jednostka: "eterion", czyn: "Sprawdza, czy opis obiecuje system, którego nie ma: model, baza, port, rezonans." },
-      { jednostka: "bramy-matrycy", czyn: "Rozkłada bramy na istniejące karty i luki. Nie tworzy nowych głosów." },
-      { jednostka: "maciej", czyn: "Jedno „tak” na jeden fragment. Reszta zostaje źródłem.", brama: true },
-    ],
-  },
-  {
-    id: "mikroserwisy",
-    nazwa: "Pociąć na serwisy",
-    pytanie: "Czy ekran w React ma dostać własny serwer.",
-    kiedy: "Ktoś chce mikroserwisy, bo plików jest dużo.",
-    srodowiska: ["matryca", "nexus", "kronos"],
-    slowa: ["mikroserwis", "react", "brama", "monolit", "firestore", "cors"],
-    ostrzezenie: "Dzisiaj to jeden proces i przeglądarka, która sama gada z bazą. Podział nie został zrobiony.",
-    kroki: [
-      { jednostka: "eterion", czyn: "Zostawia jeden React. Proces dostaje tylko ten kawałek, który trzyma inny sekret." },
-      { jednostka: "argus", czyn: "Sprawdza, czy przeglądarka nadal woła bazę z pominięciem bramy." },
-      { jednostka: "kowal", czyn: "Jedna gałąź, gdy padnie „tak”. Nie dziewięć serwisów na dziewięć bram." },
-      { jednostka: "maciej", czyn: "Tak na samą bramę albo na nic.", brama: true },
-    ],
-  },
+    "kroki": [
+      {
+        "jednostka": "kowal",
+        "czyn": "Przygotowuje zmianę."
+      },
+      {
+        "jednostka": "maciej",
+        "czyn": "Scalenie tylko po zgodzie.",
+        "brama": true
+      }
+    ]
+  }
 ];
 
 export const JEDNOSTKI_PO_ID = Object.fromEntries(JEDNOSTKI.map((j) => [j.id, j]));
