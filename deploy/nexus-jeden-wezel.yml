@@ -1,0 +1,181 @@
+# Jeden węzeł na Ubuntu. Propozycja, nie wdrożenie.
+# docker compose up bez profilu nie startuje nic.
+# Po osobnym „tak”: docker compose --profile po-tak up -d
+#
+# Tryb Docker Swarm (docker swarm init / docker stack deploy) jest odrzucony.
+# Routing mesh i host mode publikują port na 0.0.0.0. Ten plik wiąże je do 127.0.0.1.
+# Nie inicjować roju, nie wypisywać join-token, nie podłączać robotnika.
+#
+# To nie jest gniazdo Nexusa /ws/swarm. Tamto zostaje wyłączone
+# (wartość inna niż dokładnie „on” oraz nigdy SWARM_AUTH=open).
+#
+# Kronosa nie ma w tym pliku. Jeśli stoi w systemd na :3000, kontener na :3000
+# byłby kolizją. Albo systemd, albo kontener. Nie oba.
+# Agent nie dostaje gniazda /var/run/docker.sock. To byłby root.
+
+name: nexus
+
+secrets:
+  kaisa_env:
+    file: /etc/nexus/kaisa.env
+  postgres_password:
+    file: /etc/nexus/postgres_password
+  redis_password:
+    file: /etc/nexus/redis_password
+
+networks:
+  wewnetrzna:
+    internal: true
+
+services:
+  postgres:
+    profiles: ["po-tak"]
+    image: postgres:16-alpine
+    pull_policy: if_not_present
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - nexus-pg:/var/lib/postgresql/data
+    networks: [wewnetrzna]
+    ports: []
+    restart: unless-stopped
+    read_only: false
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    profiles: ["po-tak"]
+    image: redis:7-alpine
+    pull_policy: if_not_present
+    # Hasło jest plikiem sekretu. Obraz sam go nie czyta, więc usługa
+    # nie jest gotowa do startu, dopóki entrypoint nie wczyta /run/secrets/redis_password
+    # bez wstawiania hasła w wiersz poleceń.
+    secrets: [redis_password]
+    command: ["redis-server", "--appendonly", "yes", "--protected-mode", "yes"]
+    volumes:
+      - nexus-redis:/data
+    networks: [wewnetrzna]
+    ports: []
+    restart: unless-stopped
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  kaisa:
+    profiles: ["po-tak"]
+    image: nexus-local/kaisa-online:kandydat
+    pull_policy: never
+    # Obraz buduje się lokalnie. Nigdy nie ściągać tej nazwy z rejestru.
+    # Wewnątrz kontenera nasłuch na 0.0.0.0 jest konieczny, żeby publikacja
+    # hosta w ogóle doszła. Na hoście port jest tylko 127.0.0.1.
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+    env_file: []
+    secrets: [kaisa_env]
+    ports:
+      - "127.0.0.1:13110:8080"
+    networks: [wewnetrzna]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=67108864,mode=1777
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  eterniverse:
+    profiles: ["po-tak"]
+    image: nexus-local/eterniverse-os:kandydat
+    pull_policy: never
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      KAISA_API_URL: http://kaisa:8080
+    ports:
+      - "127.0.0.1:13173:8080"
+    networks: [wewnetrzna]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=67108864,mode=1777
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Ollama zostaje poza profilem po-tak. Na 12 GB razem z Kronosem (2 GB poza tym plikiem)
+  # limit 4 GB zjada resztę. Osobne „tak”, osobny profil.
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest
+    pull_policy: missing
+    volumes:
+      - nexus-ollama:/root/.ollama
+    networks: [wewnetrzna]
+    ports:
+      - "127.0.0.1:11434:11434"
+    restart: unless-stopped
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 4G
+
+volumes:
+  nexus-pg:
+  nexus-redis:
+  nexus-ollama:
