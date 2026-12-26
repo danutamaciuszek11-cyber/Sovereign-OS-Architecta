@@ -121,6 +121,16 @@ export function scanPrivacy(root = DEFAULT_ROOT) {
   return findings;
 }
 
+function hasPrivateLocalPath(text) {
+  for (const match of text.matchAll(LOCAL_PATH)) {
+    // GitHub Actions osadza ścieżkę checkoutu /home/runner/work/... w manifeście builda.
+    // To nie jest katalog domowy osoby.
+    if (match[0] === "/home/runner") continue;
+    return true;
+  }
+  return false;
+}
+
 function scanText(rel, text, findings) {
   for (const match of text.matchAll(EMAIL)) {
     if (!ALLOWED_EMAIL.test(match[0])) findings.push(`${rel}: adres e-mail`);
@@ -132,7 +142,7 @@ function scanText(rel, text, findings) {
   if (ETH_PRIVKEY.test(text)) findings.push(`${rel}: prywatny klucz 0x`);
   if (PEM.test(text)) findings.push(`${rel}: klucz prywatny PEM`);
   if (WATTPAD_STORY.test(text)) findings.push(`${rel}: link do historii Wattpad`);
-  if (LOCAL_PATH.test(text)) findings.push(`${rel}: lokalna ścieżka użytkownika`);
+  if (hasPrivateLocalPath(text)) findings.push(`${rel}: lokalna ścieżka użytkownika`);
   if (PRIVATE_IMPORT.test(text)) findings.push(`${rel}: import prywatnych danych`);
 
   const lower = text.toLowerCase();

@@ -51,6 +51,21 @@ test("wykrywa import prywatnych danych i skanuje build", () => {
   assert.match(findings, /token dostępu/);
 });
 
+test("ścieżka runnera CI w buildzie nie jest naruszeniem", () => {
+  const root = fixture({
+    ".vercel/output/functions/manifest.mjs":
+      'export const root = "/home/runner/work/example/example";\n',
+  });
+  assert.deepEqual(scanPrivacy(root), []);
+});
+
+test("prywatna ścieżka domowa jest naruszeniem", () => {
+  const root = fixture({
+    "src/leak-path.ts": 'export const home = "/home/osoba/notes";\n',
+  });
+  assert.match(scanPrivacy(root).join("\n"), /lokalna ścieżka/);
+});
+
 test("example.com nie jest naruszeniem", () => {
   const root = fixture({
     "src/dev.ts": 'export const mail = "dev@example.com";\n',
