@@ -8,6 +8,8 @@ Ten dokument nie cytuje wrażliwych identyfikatorów, imion ani wartości sekret
 
 Nie scalono PR. Nie zmieniono widoczności repozytorium. Nie przepisano historii. Pliku `deploy/nexus-jeden-wezel.yml` nie usunięto.
 
+Aktualizacja 28.12.2026: z bieżącego drzewa wycofano `scripts/build-obsidian-nexus.py` i `scripts/build-repo-register.py`. Prywatne kopie zapisano z `main` w `07046ababc89556f9cbff22b58feb7f4a3042a62`. Historia, w tym `eab9c1b`, zostaje bez zmian. Poniższy przegląd opisuje stan z chwili raportu.
+
 ## 1. Wykaz danych operacyjnych osiągalnych w `eab9c1b`
 
 `git show eab9c1b:<ścieżka>` nadal zwraca treść, której nie ma już w bieżącym `src/lib/atlas/`. Późniejsze commity `358c115` i `5edd1af` nie usuwają tych obiektów z historii.
@@ -29,7 +31,7 @@ W `eab9c1b` nie znaleziono wartości kluczy API, tokenów ani kluczy portfela. B
 
 ## 2. Przegląd skryptów archiwum
 
-Oba skrypty są w bieżącym drzewie. `package.json` ich nie uruchamia. Nie wchodzą do bundla UI. Są jednak publiczne, bo leżą w repozytorium.
+W chwili raportu oba skrypty były w bieżącym drzewie. `package.json` ich nie uruchamiał. Nie wchodziły do bundla UI. Były jednak publiczne, bo leżały w repozytorium. Później wycofano je z bieżącego drzewa; treść zostaje w historii.
 
 ### `scripts/build-obsidian-nexus.py`
 
@@ -161,8 +163,8 @@ Wynik takiego audytu zostaje w Private Archive. Publiczny Atlas może co najwyż
 ## Decyzje wymagające zgody Architekta
 
 1. Historia `eab9c1b`: zostawić publicznie osiągalną; albo wariant A — nowe publiczne drzewo i pełna historia w Private Archive; albo wariant B — przepisanie w osobnym oknie po kopii archiwum.
-2. `scripts/build-obsidian-nexus.py`: przenieść do Private Archive; albo zostawić po usunięciu denylisty i poprawie statusu decyzji 46.
-3. `scripts/build-repo-register.py`: przenieść do Private Archive; albo oczyścić ze skrótów i nazw drzew roboczych.
+2. `scripts/build-obsidian-nexus.py`: rozstrzygnięte przez wycofanie z bieżącego drzewa. Plik zostaje w historii.
+3. `scripts/build-repo-register.py`: rozstrzygnięte przez wycofanie z bieżącego drzewa. Plik zostaje w historii.
 4. `deploy/nexus-jeden-wezel.yml`: usunąć z bieżącego drzewa według punktu 4; albo zostawić świadomie; albo zastąpić notą bez portów i ścieżek.
 5. Workflow `.github/workflows/public-release-gate.yml`: zostawić jako bramkę; albo wyłączyć, jeśli Architekt nie chce CI na tym etapie.
 6. Audyt aktywnej infrastruktury: zlecić osobno w Private Archive; albo odłożyć, z zapisem że historia opisuje stan dawny, nie dzisiejszy.
